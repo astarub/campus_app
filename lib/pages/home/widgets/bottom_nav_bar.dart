@@ -1,6 +1,6 @@
 import 'dart:io' show Platform;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:campus_app/core/themes.dart';
@@ -12,10 +12,17 @@ class BottomNavBar extends StatefulWidget {
   /// Needs the currently active page in order to highlight it
   final PageItem currentPage;
 
+  final List<PageItem> orderedPages;
+
   /// Calls this function when an item of the navigation bar is selected.
   final Function(PageItem) onSelectedPage;
 
-  const BottomNavBar({super.key, required this.currentPage, required this.onSelectedPage});
+  const BottomNavBar({
+    super.key,
+    required this.currentPage,
+    required this.orderedPages,
+    required this.onSelectedPage,
+  });
 
   @override
   State<BottomNavBar> createState() => _BottomNavBarState();
@@ -37,16 +44,10 @@ class _BottomNavBarState extends State<BottomNavBar> {
     // Minimal change approach: render all items in a fixed-width row but clip to
     // show only 5 slots. Animate a horizontal translation so one end icon slides
     // off-screen depending on the active page.
-    const horizontalPadding = 10.0; // matches previous symmetric horizontal padding
-    const visibleCount = 5;
-    const items = <PageItem>[
-      PageItem.feed,
-      PageItem.events,
-      PageItem.mensa,
-      PageItem.navigation,
-      PageItem.wallet,
-      PageItem.more,
-    ];
+    const horizontalPadding =
+        10.0; // matches previous symmetric horizontal padding
+    final items = widget.orderedPages;
+    final visibleCount = items.length < 5 ? items.length : 5;
     final totalItems = items.length;
     final maxShift = (totalItems - visibleCount).clamp(0, totalItems);
     final activeIndex = items.indexOf(widget.currentPage);
@@ -71,8 +72,17 @@ class _BottomNavBarState extends State<BottomNavBar> {
           : EdgeInsets.only(left: 7, bottom: bottomInset),
       decoration: BoxDecoration(
         color: Provider.of<ThemesNotifier>(context).currentThemeData.cardColor,
-        borderRadius: const BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, offset: Offset(0, -1))],
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(15),
+          topRight: Radius.circular(15),
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 5,
+            offset: Offset(0, -1),
+          ),
+        ],
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: horizontalPadding),
@@ -85,7 +95,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
               // Determine which slice of items to show (no off-screen items)
               final startIndex = desiredShift;
-              final visibleItems = items.sublist(startIndex, startIndex + visibleCount);
+              final visibleItems =
+                  items.sublist(startIndex, startIndex + visibleCount);
 
               // Decide animation direction based on previous shift
               final animateForward = desiredShift >= _prevShift;
@@ -96,7 +107,12 @@ class _BottomNavBarState extends State<BottomNavBar> {
               final indicatorColor = Provider.of<ThemesNotifier>(
                 context,
                 listen: false,
-              ).currentThemeData.textTheme.labelSmall?.color?.withValues(alpha: 0.55);
+              )
+                  .currentThemeData
+                  .textTheme
+                  .labelSmall
+                  ?.color
+                  ?.withValues(alpha: 0.55);
 
               return SizedBox(
                 height: navHeight,
@@ -106,17 +122,25 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   switchInCurve: Curves.easeOutCubic,
                   switchOutCurve: Curves.easeOutCubic,
                   layoutBuilder: (currentChild, previousChildren) {
-                    return ClipRect(child: currentChild ?? const SizedBox.shrink());
+                    return ClipRect(
+                      child: currentChild ?? const SizedBox.shrink(),
+                    );
                   },
                   transitionBuilder: (child, animation) {
-                    final curvedAnimation = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+                    final curvedAnimation = CurvedAnimation(
+                      parent: animation,
+                      curve: Curves.easeOutCubic,
+                    );
                     final offsetAnimation = Tween<Offset>(
                       begin: Offset(animateForward ? 0.22 : -0.22, 0),
                       end: Offset.zero,
                     ).animate(curvedAnimation);
                     return FadeTransition(
                       opacity: curvedAnimation,
-                      child: SlideTransition(position: offsetAnimation, child: child),
+                      child: SlideTransition(
+                        position: offsetAnimation,
+                        child: child,
+                      ),
                     );
                   },
                   child: SizedBox(
@@ -130,73 +154,40 @@ class _BottomNavBarState extends State<BottomNavBar> {
                           child: AnimatedOpacity(
                             duration: const Duration(milliseconds: 180),
                             opacity: hasHiddenLeftItems ? 1 : 0,
-                            child: Center(child: Icon(Icons.chevron_left, size: 14, color: indicatorColor)),
+                            child: Center(
+                              child: Icon(
+                                Icons.chevron_left,
+                                size: 14,
+                                color: indicatorColor,
+                              ),
+                            ),
                           ),
                         ),
                         for (final p in visibleItems)
                           SizedBox(
-                            width: (effectiveContainerWidth - (2 * indicatorWidth)) / visibleCount,
-                            child: (() {
-                              switch (p) {
-                                case PageItem.feed:
-                                  return BottomNavBarItem(
-                                    title: 'Feed',
-                                    imagePathActive: 'assets/img/icons/home-filled.png',
-                                    imagePathInactive: 'assets/img/icons/home-outlined.png',
-                                    onTap: () => widget.onSelectedPage(PageItem.feed),
-                                    isActive: widget.currentPage == PageItem.feed,
-                                  );
-                                case PageItem.events:
-                                  return BottomNavBarItem(
-                                    title: 'Events',
-                                    imagePathActive: 'assets/img/icons/calendar-filled.png',
-                                    imagePathInactive: 'assets/img/icons/calendar-outlined.png',
-                                    onTap: () => widget.onSelectedPage(PageItem.events),
-                                    isActive: widget.currentPage == PageItem.events,
-                                  );
-                                case PageItem.mensa:
-                                  return BottomNavBarItem(
-                                    title: 'Mensa',
-                                    imagePathActive: 'assets/img/icons/mensa-filled.png',
-                                    imagePathInactive: 'assets/img/icons/mensa-outlined.png',
-                                    onTap: () => widget.onSelectedPage(PageItem.mensa),
-                                    isActive: widget.currentPage == PageItem.mensa,
-                                  );
-                                case PageItem.navigation:
-                                  return BottomNavBarItem(
-                                    title: 'Navigation',
-                                    imagePathActive: 'assets/img/icons/map-filled.png',
-                                    imagePathInactive: 'assets/img/icons/map-outlined.png',
-                                    onTap: () => widget.onSelectedPage(PageItem.navigation),
-                                    isActive: widget.currentPage == PageItem.navigation,
-                                  );
-                                case PageItem.wallet:
-                                  return BottomNavBarItem(
-                                    title: 'Wallet',
-                                    imagePathActive: 'assets/img/icons/wallet-filled.png',
-                                    imagePathInactive: 'assets/img/icons/wallet-outlined.png',
-                                    onTap: () => widget.onSelectedPage(PageItem.wallet),
-                                    isActive: widget.currentPage == PageItem.wallet,
-                                  );
-                                case PageItem.more:
-                                  return BottomNavBarItem(
-                                    title: 'Mehr',
-                                    imagePathActive: 'assets/img/icons/more.png',
-                                    imagePathInactive: 'assets/img/icons/more.png',
-                                    onTap: () => widget.onSelectedPage(PageItem.more),
-                                    isActive: widget.currentPage == PageItem.more,
-                                  );
-                                default:
-                                  return const SizedBox.shrink();
-                              }
-                            })(),
+                            width: (effectiveContainerWidth -
+                                    (2 * indicatorWidth)) /
+                                visibleCount,
+                            child: BottomNavBarItem(
+                              title: p.title,
+                              imagePathActive: p.activeIconPath,
+                              imagePathInactive: p.inactiveIconPath,
+                              onTap: () => widget.onSelectedPage(p),
+                              isActive: widget.currentPage == p,
+                            ),
                           ),
                         SizedBox(
                           width: indicatorWidth,
                           child: AnimatedOpacity(
                             duration: const Duration(milliseconds: 180),
                             opacity: hasHiddenRightItems ? 1 : 0,
-                            child: Center(child: Icon(Icons.chevron_right, size: 14, color: indicatorColor)),
+                            child: Center(
+                              child: Icon(
+                                Icons.chevron_right,
+                                size: 14,
+                                color: indicatorColor,
+                              ),
+                            ),
                           ),
                         ),
                       ],

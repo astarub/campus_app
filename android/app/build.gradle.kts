@@ -17,7 +17,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "de.asta_bochum.campus_app"
-    compileSdk = flutter.compileSdkVersion
+    // androidx.core 1.19+ (pulled in by plugins) requires compileSdk 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -26,14 +27,6 @@ android {
         // Sets Java compatibility to Java 11
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-    }
-
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(
-                org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
-            )
-        }
     }
 
     defaultConfig {
@@ -65,11 +58,7 @@ android {
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName("release")
 
             isMinifyEnabled = true
             isShrinkResources = true
@@ -83,13 +72,19 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    }
+}
+
 flutter {
     source = "../.."
 }
 
 dependencies {
     // Dependencies for Mensa card PopupActivity
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.10")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.20")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.appcompat:appcompat-resources:1.7.1")
 
@@ -109,5 +104,5 @@ dependencies {
     // Note: https://github.com/dart-lang/http/blob/master/pkgs/cronet_http/android/build.gradle
     // Note: https://mvnrepository.com/artifact/org.chromium.net/cronet-embedded
     //
-    implementation("org.chromium.net:cronet-bundled:500.1.0")
+    implementation("org.chromium.net:cronet-embedded:143.7445.0")
 }

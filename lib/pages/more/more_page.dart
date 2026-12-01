@@ -1,7 +1,9 @@
 import 'dart:io' show Platform;
-import 'package:campus_app/pages/more/privacy_policy_page.dart';
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/material.dart';
+
 import 'package:provider/provider.dart';
+
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:campus_app/core/themes.dart';
@@ -12,6 +14,7 @@ import 'package:campus_app/pages/more/widgets/button_group.dart';
 import 'package:campus_app/pages/more/in_app_web_view_page.dart';
 import 'package:campus_app/pages/more/settings_page.dart';
 import 'package:campus_app/pages/more/imprint_page.dart';
+import 'package:campus_app/pages/more/privacy_policy_page.dart';
 
 class MorePage extends StatefulWidget {
   final GlobalKey<NavigatorState> mainNavigatorKey;
@@ -155,6 +158,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                           ),
                         ],
                       ),
+
                       // RUB links
                       ButtonGroup(
                         headline: 'Nützliche Links',
