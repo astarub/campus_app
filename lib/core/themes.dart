@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 enum AppThemes { light, dark }
 
@@ -18,7 +18,9 @@ class ThemesNotifier with ChangeNotifier {
         onPrimary: Colors.white,
         onSecondary: Colors.black,
         error: Colors.red,
-        onError: Colors.black, //mandatory add
+        onError: Colors.black,
+        background: Colors.white, //mandataory add
+        onBackground: Colors.black, //mandatory add
         surface: Colors.white,
         onSurface: Colors.black,
       ),
@@ -83,7 +85,9 @@ class ThemesNotifier with ChangeNotifier {
         onPrimary: Colors.black,
         onSecondary: Colors.black,
         error: Colors.red,
-        onError: Colors.black, //mandatory add
+        onError: Colors.black,
+        background: Color.fromRGBO(14, 20, 32, 1), //mandataory add
+        onBackground: Colors.white, //mandatory add
         surface: Color.fromRGBO(14, 20, 32, 1),
         onSurface: Colors.white,
       ),

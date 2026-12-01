@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform;
-
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:campus_app/core/themes.dart';
@@ -80,10 +79,8 @@ class MensaPageState extends State<MensaPage> with WidgetsBindingObserver, Autom
 
   /// This function saves the new selected preferences with the [SettingsHandler]
   void saveChangedPreferences(List<String> newPreferences) {
-    final Settings newSettings = Provider.of<SettingsHandler>(
-      context,
-      listen: false,
-    ).currentSettings.copyWith(mensaPreferences: newPreferences);
+    final Settings newSettings =
+        Provider.of<SettingsHandler>(context, listen: false).currentSettings.copyWith(mensaPreferences: newPreferences);
 
     debugPrint('Saving new mensa preferences: ${newSettings.mensaPreferences}');
     Provider.of<SettingsHandler>(context, listen: false).currentSettings = newSettings;
@@ -91,10 +88,8 @@ class MensaPageState extends State<MensaPage> with WidgetsBindingObserver, Autom
 
   /// This function saves the new selected preferences with the [SettingsHandler]
   void saveChangedAllergenes(List<String> newAllergenes) {
-    final Settings newSettings = Provider.of<SettingsHandler>(
-      context,
-      listen: false,
-    ).currentSettings.copyWith(mensaAllergenes: newAllergenes);
+    final Settings newSettings =
+        Provider.of<SettingsHandler>(context, listen: false).currentSettings.copyWith(mensaAllergenes: newAllergenes);
 
     debugPrint('Saving new mensa allergenes: ${newSettings.mensaAllergenes}');
     Provider.of<SettingsHandler>(context, listen: false).currentSettings = newSettings;
@@ -163,7 +158,7 @@ class MensaPageState extends State<MensaPage> with WidgetsBindingObserver, Autom
   Widget build(BuildContext context) {
     super.build(context);
 
-    final restaurantConfig = Provider.of<SettingsHandler>(context).currentSettings.mensaRestaurantConfig;
+    final restaurantConfig = Provider.of<SettingsHandler>(context).currentSettings.mensaRestaurantConfig!;
 
     return Scaffold(
       backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
@@ -220,7 +215,7 @@ class MensaPageState extends State<MensaPage> with WidgetsBindingObserver, Autom
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                       controller: scrollController,
-                      itemCount: restaurantConfig!.length + 1,
+                      itemCount: restaurantConfig.length + 1,
                       itemBuilder: (context, index) {
                         if (index == 0) {
                           // Filter popups
@@ -284,14 +279,12 @@ class MensaPageState extends State<MensaPage> with WidgetsBindingObserver, Autom
                             meals: index == 1
                                 ? mensaUtils.buildKulturCafeRestaurant(
                                     onPreferenceTap: singlePreferenceSelected,
-                                    mensaAllergenes: Provider.of<SettingsHandler>(
-                                      context,
-                                      listen: false,
-                                    ).currentSettings.mensaAllergenes,
-                                    mensaPreferences: Provider.of<SettingsHandler>(
-                                      context,
-                                      listen: false,
-                                    ).currentSettings.mensaPreferences,
+                                    mensaAllergenes: Provider.of<SettingsHandler>(context, listen: false)
+                                        .currentSettings
+                                        .mensaAllergenes,
+                                    mensaPreferences: Provider.of<SettingsHandler>(context, listen: false)
+                                        .currentSettings
+                                        .mensaPreferences,
                                   )
                                 : mensaUtils.fromDishListToMealCategoryList(
                                     entities: index == 2
@@ -301,14 +294,12 @@ class MensaPageState extends State<MensaPage> with WidgetsBindingObserver, Autom
                                             : qwestDishes,
                                     day: selectedDay,
                                     onPreferenceTap: singlePreferenceSelected,
-                                    mensaAllergenes: Provider.of<SettingsHandler>(
-                                      context,
-                                      listen: false,
-                                    ).currentSettings.mensaAllergenes,
-                                    mensaPreferences: Provider.of<SettingsHandler>(
-                                      context,
-                                      listen: false,
-                                    ).currentSettings.mensaPreferences,
+                                    mensaAllergenes: Provider.of<SettingsHandler>(context, listen: false)
+                                        .currentSettings
+                                        .mensaAllergenes,
+                                    mensaPreferences: Provider.of<SettingsHandler>(context, listen: false)
+                                        .currentSettings
+                                        .mensaPreferences,
                                   ),
                             openingHours: Map<String, String>.from(restaurantConfig[index - 1]['openingHours']),
                           );
