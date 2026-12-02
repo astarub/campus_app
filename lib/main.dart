@@ -343,13 +343,16 @@ class CampusAppState extends State<CampusApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final currentSettings = Provider.of<SettingsHandler>(context).currentSettings;
+
     return MaterialApp(
+      locale: Locale(currentSettings.languageCode),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       theme: Provider.of<ThemesNotifier>(context, listen: false).currentThemeData,
       darkTheme: Provider.of<ThemesNotifier>(context, listen: false).darkThemeData,
       themeMode: Provider.of<ThemesNotifier>(context, listen: false).currentThemeMode,
-      builder: Provider.of<SettingsHandler>(context).currentSettings.useSystemTextScaling
+      builder: currentSettings.useSystemTextScaling
           ? null
           : (context, child) {
               return MediaQuery(

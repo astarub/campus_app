@@ -62,4 +62,89 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get enter_totp => 'Bitte gib deinen Einmalcode (TOTP) ein.';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get settingsSectionTheming => 'Theming';
+
+  @override
+  String get settingsSystemDarkmode => 'System Darkmode';
+
+  @override
+  String get settingsDarkmode => 'Darkmode';
+
+  @override
+  String get settingsSectionGeneral => 'Stammdaten';
+
+  @override
+  String get settingsStudyCourse => 'Studiengang';
+
+  @override
+  String get settingsChange => 'Ändern';
+
+  @override
+  String get settingsSectionBehavior => 'Verhalten';
+
+  @override
+  String get settingsLanguage => 'Sprache';
+
+  @override
+  String get settingsLanguageDialogTitle => 'Sprache auswählen';
+
+  @override
+  String get settingsStartPageNavbar => 'Startseite & Navbar';
+
+  @override
+  String get settingsExternalBrowser => 'Verwende externen Browser für Links';
+
+  @override
+  String get settingsSystemTextScaling => 'Verwende Textgröße vom System';
+
+  @override
+  String get settingsFullscreenTicket =>
+      'Vollbildschirmmodus QR-Code Semesterticket';
+
+  @override
+  String get settingsSectionPrivacy => 'Datenschutz';
+
+  @override
+  String get settingsGoogleServices => 'Google Services für Benachrichtigungen';
+
+  @override
+  String get settingsSectionPushNotifications => 'Push-Benachrichtigungen';
+
+  @override
+  String get settingsSavedEventsNotifications =>
+      'Benachrichtigungen für gespeicherte Events';
+
+  @override
+  String get settingsSectionEmailClient => 'Email Client';
+
+  @override
+  String get settingsEmailSetupHint =>
+      'Richte den Email Client ein, um hier die Einstellungen ändern zu können.';
+
+  @override
+  String get settingsDisplayName => 'Anzeigename';
+
+  @override
+  String get settingsChangeDisplayName => 'Anzeigenamen ändern';
+
+  @override
+  String get settingsSaveFailed => 'Speicherung fehlgeschlagen!';
+
+  @override
+  String get settingsEmailNotifications => 'Email Benachrichtigungen';
+
+  @override
+  String get settingsEmailNotificationDetails =>
+      'Absender und Betreff in Benachrichtigungen anzeigen';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get save => 'Speichern';
 }

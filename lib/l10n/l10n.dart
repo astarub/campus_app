@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'l10n_ar.dart';
 import 'l10n_de.dart';
 import 'l10n_en.dart';
 
@@ -94,6 +95,7 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
     Locale('de'),
     Locale('en')
   ];
@@ -199,6 +201,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter your TOTP.'**
   String get enter_totp;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSectionTheming.
+  ///
+  /// In en, this message translates to:
+  /// **'Theming'**
+  String get settingsSectionTheming;
+
+  /// No description provided for @settingsSystemDarkmode.
+  ///
+  /// In en, this message translates to:
+  /// **'System Dark Mode'**
+  String get settingsSystemDarkmode;
+
+  /// No description provided for @settingsDarkmode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get settingsDarkmode;
+
+  /// No description provided for @settingsSectionGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Data'**
+  String get settingsSectionGeneral;
+
+  /// No description provided for @settingsStudyCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Program'**
+  String get settingsStudyCourse;
+
+  /// No description provided for @settingsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get settingsChange;
+
+  /// No description provided for @settingsSectionBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Behavior'**
+  String get settingsSectionBehavior;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get settingsLanguageDialogTitle;
+
+  /// No description provided for @settingsStartPageNavbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Page & Navbar'**
+  String get settingsStartPageNavbar;
+
+  /// No description provided for @settingsExternalBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Use external browser for links'**
+  String get settingsExternalBrowser;
+
+  /// No description provided for @settingsSystemTextScaling.
+  ///
+  /// In en, this message translates to:
+  /// **'Use system font size'**
+  String get settingsSystemTextScaling;
+
+  /// No description provided for @settingsFullscreenTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullscreen QR code for semester ticket'**
+  String get settingsFullscreenTicket;
+
+  /// No description provided for @settingsSectionPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsSectionPrivacy;
+
+  /// No description provided for @settingsGoogleServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Services for notifications'**
+  String get settingsGoogleServices;
+
+  /// No description provided for @settingsSectionPushNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get settingsSectionPushNotifications;
+
+  /// No description provided for @settingsSavedEventsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications for saved events'**
+  String get settingsSavedEventsNotifications;
+
+  /// No description provided for @settingsSectionEmailClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Client'**
+  String get settingsSectionEmailClient;
+
+  /// No description provided for @settingsEmailSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the email client to change these settings.'**
+  String get settingsEmailSetupHint;
+
+  /// No description provided for @settingsDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get settingsDisplayName;
+
+  /// No description provided for @settingsChangeDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Change display name'**
+  String get settingsChangeDisplayName;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save!'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @settingsEmailNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Email notifications'**
+  String get settingsEmailNotifications;
+
+  /// No description provided for @settingsEmailNotificationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show sender and subject in notifications'**
+  String get settingsEmailNotificationDetails;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
 }
 
 class _AppLocalizationsDelegate
@@ -212,7 +376,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['de', 'en'].contains(locale.languageCode);
+      <String>['ar', 'de', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -221,6 +385,8 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
     case 'de':
       return AppLocalizationsDe();
     case 'en':
