@@ -27,6 +27,8 @@ import 'package:campus_app/utils/widgets/bubble_message.dart';
 import 'package:campus_app/utils/widgets/bubble_service.dart';
 import 'package:campus_app/utils/widgets/campus_textfield.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 /// This page displays the app settings
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -84,32 +86,72 @@ class SettingsPageState extends State<SettingsPage> {
     });
   }
 
+  Future<void> _selectLanguage() async {
+    final l10n = AppLocalizations.of(context)!;
+    final currentLang = settings.languageCode;
+
+    final selectedLang = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.settingsLanguageDialogTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: const Text('Deutsch'),
+              trailing: currentLang == 'de' ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.pop(ctx, 'de'),
+            ),
+            ListTile(
+              title: const Text('English'),
+              trailing: currentLang == 'en' ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.pop(ctx, 'en'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+        ],
+      ),
+    );
+
+    if (selectedLang == null || selectedLang == currentLang || !mounted) return;
+
+    final handler = Provider.of<SettingsHandler>(context, listen: false);
+    handler.currentSettings = handler.currentSettings.copyWith(
+      languageCode: selectedLang,
+    );
+  }
+
   // call an Alert Dialog in which the User can set their Email display Name
   Future<void> _editDisplayName() async {
+    final l10n = AppLocalizations.of(context)!;
+    final saveFailedMessage = l10n.settingsSaveFailed;
     final authService = Provider.of<EmailAuthService>(context, listen: false);
     final controller = TextEditingController(text: _displayName ?? '');
 
     final newDisplayName = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Anzeigenamen ändern'),
+        title: Text(l10n.settingsChangeDisplayName),
         content: CampusTextField(
           textFieldController: controller,
-          textFieldText: 'Anzeigename',
+          textFieldText: l10n.settingsDisplayName,
         ),
         actions: [
           TextButton(
-            child: const Text('Abbrechen'),
+            child: Text(l10n.cancel),
             onPressed: () {
               Navigator.pop(ctx);
             },
           ),
           FilledButton(
-            child: const Text('Speichern'),
+            child: Text(l10n.save),
             onPressed: () {
-              setState(() {
-                Navigator.pop(ctx, controller.text.trim());
-              });
+              Navigator.pop(ctx, controller.text.trim());
             },
           ),
         ],
@@ -127,7 +169,7 @@ class SettingsPageState extends State<SettingsPage> {
         _displayName = newDisplayName;
       });
     } catch (_) {
-      _showUpdateMessages('Speicherung fehlgeschlagen!', type: BubbleType.error);
+      _showUpdateMessages(saveFailedMessage, type: BubbleType.error);
     }
   }
 
@@ -146,11 +188,12 @@ class SettingsPageState extends State<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final currentSettings = Provider.of<SettingsHandler>(context).currentSettings;
+    final currentLanguageLabel = currentSettings.languageCode == 'en' ? 'English' : 'Deutsch';
+
     return Scaffold(
-      backgroundColor: Provider.of<ThemesNotifier>(context)
-          .currentThemeData
-          .colorScheme
-          .surface,
+      backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
       body: Padding(
         padding: EdgeInsets.only(
           top: Platform.isAndroid ? 20 : 0,
@@ -174,11 +217,8 @@ class SettingsPageState extends State<SettingsPage> {
                     ),
                     Align(
                       child: Text(
-                        'Einstellungen',
-                        style: Provider.of<ThemesNotifier>(context)
-                            .currentThemeData
-                            .textTheme
-                            .displayMedium,
+                        l10n.settingsTitle,
+                        style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                       ),
                     ),
                   ],
@@ -190,38 +230,29 @@ class SettingsPageState extends State<SettingsPage> {
               child: ListView(
                 physics: const BouncingScrollPhysics(),
                 children: [
-                  const SectionHeadline(headline: 'Theming'),
+                  SectionHeadline(headline: l10n.settingsSectionTheming),
                   // System Darkmode
                   LeadingTextSwitch(
-                    text: 'System Darkmode',
-                    isActive: Provider.of<SettingsHandler>(context)
-                        .currentSettings
-                        .useSystemDarkmode,
+                    text: l10n.settingsSystemDarkmode,
+                    isActive: currentSettings.useSystemDarkmode,
                     onToggle: (switchValue) {
                       // Notify the UI that the ThemeMode has changed
                       if (switchValue) {
-                        Provider.of<ThemesNotifier>(context, listen: false)
-                            .currentThemeMode = ThemeMode.system;
-                        Provider.of<SettingsHandler>(context, listen: false)
-                                .currentSettings =
+                        Provider.of<ThemesNotifier>(context, listen: false).currentThemeMode = ThemeMode.system;
+                        Provider.of<SettingsHandler>(context, listen: false).currentSettings =
                             settings.copyWith(useSystemDarkmode: switchValue);
                       } else {
-                        // Apply the system brightness to the useDarkmode setting as a default falue
+                        // Apply the system brightness to the useDarkmode setting as a default value
                         // in order to not change the brightness whenever the useSystemDarkmode setting is turned off
-                        if (MediaQuery.of(context).platformBrightness ==
-                            Brightness.light) {
-                          Provider.of<ThemesNotifier>(context, listen: false)
-                              .currentThemeMode = ThemeMode.light;
-                          Provider.of<SettingsHandler>(context, listen: false)
-                              .currentSettings = settings.copyWith(
+                        if (MediaQuery.of(context).platformBrightness == Brightness.light) {
+                          Provider.of<ThemesNotifier>(context, listen: false).currentThemeMode = ThemeMode.light;
+                          Provider.of<SettingsHandler>(context, listen: false).currentSettings = settings.copyWith(
                             useDarkmode: false,
                             useSystemDarkmode: switchValue,
                           );
                         } else {
-                          Provider.of<ThemesNotifier>(context, listen: false)
-                              .currentThemeMode = ThemeMode.dark;
-                          Provider.of<SettingsHandler>(context, listen: false)
-                              .currentSettings = settings.copyWith(
+                          Provider.of<ThemesNotifier>(context, listen: false).currentThemeMode = ThemeMode.dark;
+                          Provider.of<SettingsHandler>(context, listen: false).currentSettings = settings.copyWith(
                             useDarkmode: true,
                             useSystemDarkmode: switchValue,
                           );
@@ -238,53 +269,51 @@ class SettingsPageState extends State<SettingsPage> {
                   ),
                   // Darkmode ~  !! Still not ideal, only animates in, not out
                   Offstage(
-                    offstage: Provider.of<SettingsHandler>(context)
-                        .currentSettings
-                        .useSystemDarkmode,
+                    offstage: currentSettings.useSystemDarkmode,
                     child: AnimatedConditional(
                       key: _darkmodeAnimationKey,
                       child: LeadingTextSwitch(
-                        text: 'Darkmode',
-                        isActive: Provider.of<SettingsHandler>(context)
-                            .currentSettings
-                            .useDarkmode,
+                        text: l10n.settingsDarkmode,
+                        isActive: currentSettings.useDarkmode,
                         onToggle: (switchValue) {
-                          Provider.of<SettingsHandler>(context, listen: false)
-                                  .currentSettings =
+                          Provider.of<SettingsHandler>(context, listen: false).currentSettings =
                               settings.copyWith(useDarkmode: switchValue);
 
                           // Notify the UI that the currentTheme has changed
                           if (switchValue) {
-                            Provider.of<ThemesNotifier>(context, listen: false)
-                                .currentTheme = AppThemes.dark;
+                            Provider.of<ThemesNotifier>(context, listen: false).currentTheme = AppThemes.dark;
                           } else {
-                            Provider.of<ThemesNotifier>(context, listen: false)
-                                .currentTheme = AppThemes.light;
+                            Provider.of<ThemesNotifier>(context, listen: false).currentTheme = AppThemes.light;
                           }
                         },
                       ),
                     ),
                   ),
-                  const SectionHeadline(headline: 'Stammdaten'),
+                  SectionHeadline(headline: l10n.settingsSectionGeneral),
                   LeadingButton(
-                    text: 'Studiengang',
-                    buttonText: 'Ändern',
-                    onTap: () => campusAppKey
-                        .currentState?.mainNavigatorKey.currentState
-                        ?.push(
+                    text: l10n.settingsStudyCourse,
+                    buttonText: l10n.settingsChange,
+                    onTap: () => campusAppKey.currentState?.mainNavigatorKey.currentState?.push(
                       PageRouteBuilder(
                         opaque: false,
-                        pageBuilder: (context, _, __) =>
-                            const StudyCoursePopup(),
+                        pageBuilder: (context, _, __) => const StudyCoursePopup(),
                       ),
                     ),
                     height: 45,
                     width: 80,
                   ),
-                  const SectionHeadline(headline: 'Verhalten'),
+                  SectionHeadline(headline: l10n.settingsSectionBehavior),
+                  // Language Switcher
                   LeadingButton(
-                    text: 'Startseite & Navbar',
-                    buttonText: 'Ändern',
+                    text: '${l10n.settingsLanguage} ($currentLanguageLabel)',
+                    buttonText: l10n.settingsChange,
+                    width: 90,
+                    height: 45,
+                    onTap: _selectLanguage,
+                  ),
+                  LeadingButton(
+                    text: l10n.settingsStartPageNavbar,
+                    buttonText: l10n.settingsChange,
                     width: 120,
                     height: 45,
                     onTap: () {
@@ -298,61 +327,47 @@ class SettingsPageState extends State<SettingsPage> {
                   ),
                   // External Browser
                   LeadingTextSwitch(
-                    text: 'Verwende externen Browser für Links',
-                    isActive: Provider.of<SettingsHandler>(context)
-                        .currentSettings
-                        .useExternalBrowser,
+                    text: l10n.settingsExternalBrowser,
+                    isActive: currentSettings.useExternalBrowser,
                     onToggle: (switchValue) {
-                      Provider.of<SettingsHandler>(context, listen: false)
-                              .currentSettings =
+                      Provider.of<SettingsHandler>(context, listen: false).currentSettings =
                           settings.copyWith(useExternalBrowser: switchValue);
                     },
                   ),
                   // Apply app to system text scaling
                   LeadingTextSwitch(
-                    text: 'Verwende Textgröße vom System',
-                    isActive: Provider.of<SettingsHandler>(context)
-                        .currentSettings
-                        .useSystemTextScaling,
+                    text: l10n.settingsSystemTextScaling,
+                    isActive: currentSettings.useSystemTextScaling,
                     onToggle: (switchValue) {
-                      Provider.of<SettingsHandler>(context, listen: false)
-                              .currentSettings =
+                      Provider.of<SettingsHandler>(context, listen: false).currentSettings =
                           settings.copyWith(useSystemTextScaling: switchValue);
                     },
                   ),
                   // Display semester ticket on a separate page
                   LeadingTextSwitch(
-                    text: 'Vollbildschirmmodus QR-Code Semesterticket',
-                    isActive: Provider.of<SettingsHandler>(context)
-                        .currentSettings
-                        .displayFullscreenTicket,
+                    text: l10n.settingsFullscreenTicket,
+                    isActive: currentSettings.displayFullscreenTicket,
                     onToggle: (switchValue) {
-                      Provider.of<SettingsHandler>(context, listen: false)
-                          .currentSettings = settings.copyWith(
+                      Provider.of<SettingsHandler>(context, listen: false).currentSettings = settings.copyWith(
                         displayFullscreenTicket: switchValue,
                       );
                     },
                   ),
-                  const SectionHeadline(headline: 'Datenschutz'),
+                  SectionHeadline(headline: l10n.settingsSectionPrivacy),
                   // Use Google services
                   LeadingTextSwitch(
-                    text: 'Google Services für Benachrichtigungen',
-                    isActive: Provider.of<SettingsHandler>(context)
-                            .currentSettings
-                            .useFirebase ==
-                        FirebaseStatus.permitted,
+                    text: l10n.settingsGoogleServices,
+                    isActive: currentSettings.useFirebase == FirebaseStatus.permitted,
                     onToggle: (switchValue) async {
                       if (switchValue) {
-                        Provider.of<SettingsHandler>(context, listen: false)
-                            .currentSettings = settings.copyWith(
+                        Provider.of<SettingsHandler>(context, listen: false).currentSettings = settings.copyWith(
                           useFirebase: FirebaseStatus.permitted,
                         );
 
                         await mainUtils.initializeFirebase(context);
                       } else {
                         if (mounted) {
-                          Provider.of<SettingsHandler>(context, listen: false)
-                              .currentSettings = settings.copyWith(
+                          Provider.of<SettingsHandler>(context, listen: false).currentSettings = settings.copyWith(
                             useFirebase: FirebaseStatus.forbidden,
                           );
                         }
@@ -373,20 +388,16 @@ class SettingsPageState extends State<SettingsPage> {
                       }
                     },
                   ),
-                  const SectionHeadline(headline: 'Push-Benachrichtigungen'),
+                  SectionHeadline(headline: l10n.settingsSectionPushNotifications),
                   LeadingTextSwitch(
-                    text: 'Benachrichtigungen für gespeicherte Events',
-                    isActive: Provider.of<SettingsHandler>(context)
-                        .currentSettings
-                        .savedEventsNotifications,
+                    text: l10n.settingsSavedEventsNotifications,
+                    isActive: currentSettings.savedEventsNotifications,
                     onToggle: (switchValue) async {
                       if (switchValue) {
-                        Provider.of<SettingsHandler>(context, listen: false)
-                                .currentSettings =
+                        Provider.of<SettingsHandler>(context, listen: false).currentSettings =
                             settings.copyWith(savedEventsNotifications: true);
                       } else {
-                        Provider.of<SettingsHandler>(context, listen: false)
-                                .currentSettings =
+                        Provider.of<SettingsHandler>(context, listen: false).currentSettings =
                             settings.copyWith(savedEventsNotifications: false);
 
                         try {
@@ -410,20 +421,20 @@ class SettingsPageState extends State<SettingsPage> {
                     },
                   ),
 
-                  const SectionHeadline(headline: 'Email Client'),
+                  SectionHeadline(headline: l10n.settingsSectionEmailClient),
                   if (_authenticated != true)
-                    const Text('Richte den Email Client ein, um hier die Einstellungen ändern zu können.')
+                    Text(l10n.settingsEmailSetupHint)
                   else ...[
                     LeadingButton(
-                      text: 'Anzeigename (${_displayName ?? '...'})',
-                      buttonText: 'Ändern',
+                      text: '${l10n.settingsDisplayName} (${_displayName ?? '...'})',
+                      buttonText: l10n.settingsChange,
                       onTap: _editDisplayName,
                       height: 45,
                       width: 80,
                     ),
                     if (!Platform.isIOS)
                       LeadingTextSwitch(
-                        text: 'Email Benachrichtigungen',
+                        text: l10n.settingsEmailNotifications,
                         isActive: _emailNotifications,
                         onToggle: (switchValue) async {
                           setState(() {
@@ -435,7 +446,7 @@ class SettingsPageState extends State<SettingsPage> {
                       ),
                     if (_emailNotifications && !Platform.isIOS)
                       LeadingTextSwitch(
-                        text: 'Absender und Betreff in Benachrichtigungen anzeigen',
+                        text: l10n.settingsEmailNotificationDetails,
                         isActive: _emailNotificationDetails,
                         onToggle: (switchValue) async {
                           if (switchValue) {
@@ -479,10 +490,7 @@ class SectionHeadline extends StatelessWidget {
       child: Text(
         headline,
         textAlign: TextAlign.left,
-        style: Provider.of<ThemesNotifier>(context)
-            .currentThemeData
-            .textTheme
-            .headlineSmall,
+        style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
       ),
     );
   }

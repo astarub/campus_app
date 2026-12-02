@@ -203,9 +203,6 @@ class OnboardingPageState extends State<OnboardingPage> {
                               ],
                               onChanged: (value) {
                                 if (value == null) return;
-                                setState(() {
-                                  selLanguageCode = value;
-                                });
                                 final settingsHandler = Provider.of<SettingsHandler>(
                                   context,
                                   listen: false,
@@ -213,6 +210,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                                 settingsHandler.currentSettings = settingsHandler.currentSettings.copyWith(
                                   languageCode: value,
                                 );
+                                selLanguageCode = value;
                               }),
                         ],
                       )),
