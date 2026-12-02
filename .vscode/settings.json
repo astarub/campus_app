@@ -33,4 +33,5 @@
     "java.configuration.updateBuildConfiguration": "interactive",
     "cmake.configureOnOpen": false,
     "workbench.editor.enablePreview": false,
+    "cmake.sourceDirectory": "C:/App Evolution/campus_app/windows",
 }

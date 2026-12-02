@@ -47,6 +47,8 @@ class OnboardingPageState extends State<OnboardingPage> {
   // Selected options during onboarding
   List<StudyCourse> selectedStudies = [];
 
+  String selLanguageCode = 'de';
+
   bool firebaseAccepted = true;
   int selectedTheme = 0;
 
@@ -115,7 +117,10 @@ class OnboardingPageState extends State<OnboardingPage> {
   @override
   void initState() {
     super.initState();
-
+    selLanguageCode = Provider.of<SettingsHandler>(
+      context,
+      listen: false,
+    ).currentSettings.languageCode;
     backendRepository.loadStudyCourses(
       Provider.of<SettingsHandler>(context, listen: false),
     );
@@ -163,6 +168,55 @@ class OnboardingPageState extends State<OnboardingPage> {
                 ),
               ),
               items: [
+                //choose initial language
+                SafeArea(
+                  child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 30),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'Language Selection',
+                            style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 30),
+                          DropdownButtonFormField<String>(
+                              value: selLanguageCode,
+                              decoration: const InputDecoration(
+                                labelText: 'App Language',
+                                border: OutlineInputBorder(),
+                              ),
+                              items: const [
+                                DropdownMenuItem(
+                                  value: 'de',
+                                  child: Text('Deutsch'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'en',
+                                  child: Text('English'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'ar',
+                                  child: Text('العربية'),
+                                ),
+                              ],
+                              onChanged: (value) {
+                                if (value == null) return;
+                                setState(() {
+                                  selLanguageCode = value;
+                                });
+                                final settingsHandler = Provider.of<SettingsHandler>(
+                                  context,
+                                  listen: false,
+                                );
+                                settingsHandler.currentSettings = settingsHandler.currentSettings.copyWith(
+                                  languageCode: value,
+                                );
+                              }),
+                        ],
+                      )),
+                ),
                 // Welcome screen with logo
                 SafeArea(
                   child: Column(

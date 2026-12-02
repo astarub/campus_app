@@ -370,6 +370,7 @@ class CampusAppState extends State<CampusApp> with WidgetsBindingObserver {
       },
       navigatorKey: mainNavigatorKey,
       debugShowCheckedModeBanner: false,
+      locale: Locale(Provider.of<SettingsHandler>(context).currentSettings.languageCode),
     );
   }
 }
