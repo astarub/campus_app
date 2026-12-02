@@ -20,6 +20,7 @@
 # is commented out by default.
 #   .vscode/
 .vscode/launch.json
+.vscode/settings.json
 
 # Flutter/Dart/Pub related
 **/doc/api/
