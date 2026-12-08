@@ -41,6 +41,7 @@ class AnimatedEntryState extends State<AnimatedEntry> with TickerProviderStateMi
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<double> _positionAnimation;
+  Timer? _entryTimer;
 
   /// Can be called from outside in order to manually start the entry animation (again).
   Future<bool> startEntryAnimation() async {
@@ -75,12 +76,17 @@ class AnimatedEntryState extends State<AnimatedEntry> with TickerProviderStateMi
 
     // Start the animation on end of the first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      //check if widget still there
+      if (!mounted) return;
       // Only animate when on tablet
       if (MediaQuery.of(context).size.shortestSide >= 600) {
         if (widget.offsetDuration == Duration.zero) {
           _animationController.forward();
         } else {
-          Timer(widget.offsetDuration, () => _animationController.forward());
+          _entryTimer = Timer(widget.offsetDuration, () {
+            if (!mounted) return;
+            _animationController.forward();
+          });
         }
       } else {
         // Directly set the animation to its endpoint (show the page), when on phone
@@ -91,6 +97,9 @@ class AnimatedEntryState extends State<AnimatedEntry> with TickerProviderStateMi
 
   @override
   void dispose() {
+    _entryTimer?.cancel();
+    _entryTimer = null;
+
     _animationController.dispose();
 
     super.dispose();
