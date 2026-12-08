@@ -2,7 +2,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-
+import 'package:campus_app/utils/widgets/language_selector.dart';
 import 'package:campus_app/core/themes.dart';
 import 'package:campus_app/core/settings.dart';
 import 'package:campus_app/pages/home/page_navigator.dart';
@@ -261,6 +261,10 @@ class HomePageState extends State<HomePage> {
     }
   }
 
+  void _openLanguageSelector() {
+    LanguageSelector.show(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final orderedPages = sanitizeCustomizablePageOrder(
@@ -328,6 +332,18 @@ class HomePageState extends State<HomePage> {
                               ),
                             );
                           },
+                        ),
+                      ),
+                      //Globe Button
+                      Positioned(
+                        top: 8,
+                        right: 12,
+                        child: SafeArea(
+                          child: IconButton(
+                            tooltip: 'language Selection',
+                            icon: const Icon(Icons.language),
+                            onPressed: _openLanguageSelector,
+                          ),
                         ),
                       ),
                       // BottomNavigationBar

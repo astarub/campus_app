@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'package:provider/provider.dart';
-
+import 'package:campus_app/utils/widgets/language_selector.dart';
 import 'package:campus_app/main.dart';
 import 'package:campus_app/core/exceptions.dart';
 import 'package:campus_app/core/themes.dart';
@@ -87,43 +87,7 @@ class SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _selectLanguage() async {
-    final l10n = AppLocalizations.of(context)!;
-    final currentLang = settings.languageCode;
-
-    final selectedLang = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.settingsLanguageDialogTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              title: const Text('Deutsch'),
-              trailing: currentLang == 'de' ? const Icon(Icons.check) : null,
-              onTap: () => Navigator.pop(ctx, 'de'),
-            ),
-            ListTile(
-              title: const Text('English'),
-              trailing: currentLang == 'en' ? const Icon(Icons.check) : null,
-              onTap: () => Navigator.pop(ctx, 'en'),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
-          ),
-        ],
-      ),
-    );
-
-    if (selectedLang == null || selectedLang == currentLang || !mounted) return;
-
-    final handler = Provider.of<SettingsHandler>(context, listen: false);
-    handler.currentSettings = handler.currentSettings.copyWith(
-      languageCode: selectedLang,
-    );
+    await LanguageSelector.show(context);
   }
 
   // call an Alert Dialog in which the User can set their Email display Name
