@@ -10,6 +10,8 @@ import 'package:campus_app/pages/home/widgets/page_navigation_animation.dart';
 import 'package:campus_app/pages/home/widgets/bottom_nav_bar.dart';
 import 'package:campus_app/pages/home/widgets/side_nav_bar.dart';
 
+import 'package:campus_app/l10n/l10n_extension.dart';
+
 /// The [HomePage] displays all general UI elements like the bottom nav-menu and
 /// handles the switching between the different pages.
 class HomePage extends StatefulWidget {
@@ -340,7 +342,7 @@ class HomePageState extends State<HomePage> {
                         right: 12,
                         child: SafeArea(
                           child: IconButton(
-                            tooltip: 'language Selection',
+                            tooltip: context.l10n.settingsLanguageDialogTitle,
                             icon: const Icon(Icons.language),
                             onPressed: _openLanguageSelector,
                           ),

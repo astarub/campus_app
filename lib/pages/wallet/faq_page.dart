@@ -3,21 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:campus_app/core/themes.dart';
+import 'package:campus_app/l10n/l10n.dart';
 import 'package:campus_app/utils/widgets/campus_icon_button.dart';
 import 'package:campus_app/pages/wallet/widgets/expandable_faq_item.dart';
 import 'package:campus_app/pages/wallet/guide_content.dart';
 
 class FaqPage extends StatelessWidget {
-  final List<Widget> faqExpandables = [];
-
-  FaqPage({super.key}) {
-    // Sort the Entries Alphabetically before Adding them
-    final List<Map<String, String>> faqList = _sortFaqList(List.from(faqEntries), 'title');
-
-    faqExpandables.addAll(
-      faqList.map((faqEntry) => ExpandableFaqItem(title: faqEntry['title']!, content: faqEntry['content']!)).toList(),
-    );
-  }
+  const FaqPage({super.key});
 
   List<Map<String, String>> _sortFaqList(List<Map<String, String>> sortList, String byPara, {bool reverse = false}) {
     if (!reverse) {
@@ -35,6 +27,12 @@ class FaqPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final faqList = _sortFaqList(List.from(getFaqEntries(languageCode)), 'title');
+    final faqExpandables =
+        faqList.map((faqEntry) => ExpandableFaqItem(title: faqEntry['title']!, content: faqEntry['content']!)).toList();
+
     return Scaffold(
       backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
       body: Padding(
@@ -54,7 +52,7 @@ class FaqPage extends StatelessWidget {
                     ),
                     Align(
                       child: Text(
-                        'Campus ABC',
+                        l10n.walletCampusAbc,
                         style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                       ),
                     ),

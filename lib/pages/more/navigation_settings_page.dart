@@ -8,6 +8,8 @@ import 'package:campus_app/core/themes.dart';
 import 'package:campus_app/pages/home/page_navigator.dart';
 import 'package:campus_app/utils/widgets/campus_icon_button.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 class NavigationSettingsPage extends StatefulWidget {
   const NavigationSettingsPage({super.key});
 
@@ -65,29 +67,16 @@ class _NavigationSettingsPageState extends State<NavigationSettingsPage> {
     _saveSettings();
   }
 
-  String _labelForPage(PageItem pageItem) {
-    switch (pageItem) {
-      case PageItem.feed:
-        return 'Feed';
-      case PageItem.events:
-        return 'Events';
-      case PageItem.coupons:
-        return 'Coupons';
-      case PageItem.navigation:
-        return 'Navigation';
-      case PageItem.mensa:
-        return 'Mensa';
-      case PageItem.wallet:
-        return 'Wallet';
-      case PageItem.email:
-        return 'Email-Client';
-      case PageItem.more:
-        return 'Mehr';
+  String _labelForPage(BuildContext context, PageItem pageItem) {
+    if (pageItem == PageItem.email) {
+      return AppLocalizations.of(context)!.settingsSectionEmailClient;
     }
+    return pageItem.localizedTitle(context);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final themeNotifier = Provider.of<ThemesNotifier>(context);
     final theme = themeNotifier.currentThemeData;
     final isLightTheme = themeNotifier.currentTheme == AppThemes.light;
@@ -119,7 +108,7 @@ class _NavigationSettingsPageState extends State<NavigationSettingsPage> {
                     ),
                     Align(
                       child: Text(
-                        'Startseite & Navbar',
+                        l10n.settingsStartPageNavbar,
                         style: theme.textTheme.displayMedium,
                         textAlign: TextAlign.center,
                       ),
@@ -139,7 +128,7 @@ class _NavigationSettingsPageState extends State<NavigationSettingsPage> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
                       child: Text(
-                        'Lege die Reihenfolge der Tabs fest und markiere, welche Seite beim Start der App zuerst angezeigt werden soll.',
+                        l10n.navSettingsDescription,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: secondaryTextColor,
                         ),
@@ -148,7 +137,7 @@ class _NavigationSettingsPageState extends State<NavigationSettingsPage> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 20),
                       child: Text(
-                        'Der Punkt markiert die Startseite. Halte den Griff rechts gedrueckt, um die Reihenfolge zu aendern.',
+                        l10n.navSettingsHint,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: secondaryTextColor,
                         ),
@@ -184,7 +173,7 @@ class _NavigationSettingsPageState extends State<NavigationSettingsPage> {
                               style: theme.textTheme.titleMedium,
                             ),
                             title: Text(
-                              _labelForPage(pageItem),
+                              _labelForPage(context, pageItem),
                               style: theme.textTheme.bodyMedium,
                             ),
                             contentPadding: const EdgeInsets.only(left: 16, right: 8),

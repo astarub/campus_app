@@ -44,8 +44,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     // Minimal change approach: render all items in a fixed-width row but clip to
     // show only 5 slots. Animate a horizontal translation so one end icon slides
     // off-screen depending on the active page.
-    const horizontalPadding =
-        10.0; // matches previous symmetric horizontal padding
+    const horizontalPadding = 10.0; // matches previous symmetric horizontal padding
     final items = widget.orderedPages;
     final visibleCount = items.length < 5 ? items.length : 5;
     final totalItems = items.length;
@@ -95,8 +94,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
               // Determine which slice of items to show (no off-screen items)
               final startIndex = desiredShift;
-              final visibleItems =
-                  items.sublist(startIndex, startIndex + visibleCount);
+              final visibleItems = items.sublist(startIndex, startIndex + visibleCount);
 
               // Decide animation direction based on previous shift
               final animateForward = desiredShift >= _prevShift;
@@ -107,12 +105,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
               final indicatorColor = Provider.of<ThemesNotifier>(
                 context,
                 listen: false,
-              )
-                  .currentThemeData
-                  .textTheme
-                  .labelSmall
-                  ?.color
-                  ?.withValues(alpha: 0.55);
+              ).currentThemeData.textTheme.labelSmall?.color?.withValues(alpha: 0.55);
 
               return SizedBox(
                 height: navHeight,
@@ -165,11 +158,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
                         ),
                         for (final p in visibleItems)
                           SizedBox(
-                            width: (effectiveContainerWidth -
-                                    (2 * indicatorWidth)) /
-                                visibleCount,
+                            width: (effectiveContainerWidth - (2 * indicatorWidth)) / visibleCount,
                             child: BottomNavBarItem(
-                              title: p.title,
+                              title: p.localizedTitle(context),
                               imagePathActive: p.activeIconPath,
                               imagePathInactive: p.inactiveIconPath,
                               onTap: () => widget.onSelectedPage(p),

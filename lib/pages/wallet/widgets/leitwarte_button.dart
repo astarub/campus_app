@@ -5,6 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:campus_app/core/themes.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 /// This widget displays a button to quickly call the emergency number of the university
 class LeitwarteButton extends StatelessWidget {
   const LeitwarteButton({super.key});
@@ -16,6 +18,7 @@ class LeitwarteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.only(bottom: 30),
       child: Column(
@@ -60,7 +63,7 @@ class LeitwarteButton extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Leitwarte der RUB',
+                      l10n.walletLeitwarteTitle,
                       style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.labelMedium?.copyWith(
                             color: Provider.of<ThemesNotifier>(context, listen: false).currentTheme == AppThemes.light
                                 ? const Color.fromRGBO(207, 0, 0, 1)
@@ -76,7 +79,7 @@ class LeitwarteButton extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 5),
             child: Text(
-              ' 24/7 besetzt, für jegliche Notfälle',
+              l10n.walletLeitwarteSubtitle,
               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.labelMedium?.copyWith(
                     fontSize: 12,
                     color: Provider.of<ThemesNotifier>(context, listen: false).currentTheme == AppThemes.light

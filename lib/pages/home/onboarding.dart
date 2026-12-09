@@ -15,11 +15,12 @@ import 'package:campus_app/pages/home/widgets/animated_onboarding_entry.dart';
 import 'package:campus_app/pages/home/widgets/study_selection.dart';
 import 'package:campus_app/pages/home/widgets/theme_selection.dart';
 import 'package:campus_app/utils/pages/main_utils.dart';
-import 'package:campus_app/utils/onboarding_data.dart';
 import 'package:campus_app/utils/widgets/campus_button.dart';
 import 'package:campus_app/utils/widgets/campus_text_button.dart';
 import 'package:campus_app/utils/widgets/campus_icon_button.dart';
 import 'package:campus_app/utils/widgets/campus_segmented_triple_control.dart';
+
+import 'package:campus_app/l10n/l10n.dart';
 
 class OnboardingPage extends StatefulWidget {
   final GlobalKey<HomePageState> homePageKey;
@@ -128,6 +129,8 @@ class OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: MediaQuery.of(context).size.shortestSide < 600
           ? Provider.of<ThemesNotifier>(context, listen: false).currentTheme == AppThemes.light
@@ -145,7 +148,7 @@ class OnboardingPageState extends State<OnboardingPage> {
               key: onboardingSliderKey,
               donePage: HomePage(key: homeKey, mainNavigatorKey: widget.mainNavigatorKey),
               onDone: saveSelections,
-              doneButtonText: 'Abschließen',
+              doneButtonText: l10n.onboardingDone,
               buttonTextStyle: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.labelMedium,
               backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
               buttonColor: Provider.of<ThemesNotifier>(context, listen: false).currentTheme == AppThemes.light
@@ -168,52 +171,56 @@ class OnboardingPageState extends State<OnboardingPage> {
                 ),
               ),
               items: [
-                //choose initial language
+                // choose initial language
                 SafeArea(
                   child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 30),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Language Selection',
-                            style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
-                            textAlign: TextAlign.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 30),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          l10n.onboardingLanguageTitle,
+                          style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 30),
+                        DropdownButtonFormField<String>(
+                          value: selLanguageCode,
+                          decoration: InputDecoration(
+                            labelText: l10n.onboardingAppLanguage,
+                            border: const OutlineInputBorder(),
                           ),
-                          const SizedBox(height: 30),
-                          DropdownButtonFormField<String>(
-                              value: selLanguageCode,
-                              decoration: const InputDecoration(
-                                labelText: 'App Language',
-                                border: OutlineInputBorder(),
-                              ),
-                              items: const [
-                                DropdownMenuItem(
-                                  value: 'de',
-                                  child: Text('Deutsch'),
-                                ),
-                                DropdownMenuItem(
-                                  value: 'en',
-                                  child: Text('English'),
-                                ),
-                                DropdownMenuItem(
-                                  value: 'ar',
-                                  child: Text('العربية'),
-                                ),
-                              ],
-                              onChanged: (value) {
-                                if (value == null) return;
-                                final settingsHandler = Provider.of<SettingsHandler>(
-                                  context,
-                                  listen: false,
-                                );
-                                settingsHandler.currentSettings = settingsHandler.currentSettings.copyWith(
-                                  languageCode: value,
-                                );
-                                selLanguageCode = value;
-                              }),
-                        ],
-                      )),
+                          items: const [
+                            DropdownMenuItem(
+                              value: 'de',
+                              child: Text('Deutsch'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'en',
+                              child: Text('English'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'ar',
+                              child: Text('العربية'),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value == null) return;
+                            final settingsHandler = Provider.of<SettingsHandler>(
+                              context,
+                              listen: false,
+                            );
+                            settingsHandler.currentSettings = settingsHandler.currentSettings.copyWith(
+                              languageCode: value,
+                            );
+                            setState(() {
+                              selLanguageCode = value;
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 // Welcome screen with logo
                 SafeArea(
@@ -242,7 +249,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                         offsetDuration: const Duration(milliseconds: 2000),
                         interval: const Interval(0.08, 1, curve: Curves.easeOutCubic),
                         child: Text(
-                          'Präsentiert von deinem AStA',
+                          l10n.onboardingPresentedByAsta,
                           style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.labelSmall,
                         ),
                       ),
@@ -260,7 +267,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 50, bottom: 10),
                             child: Text(
-                              'Studiengang',
+                              l10n.onboardingStudyCourseTitle,
                               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                             ),
                           ),
@@ -269,7 +276,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           offsetDuration: const Duration(milliseconds: 500),
                           interval: const Interval(0.08, 1, curve: Curves.easeOutCubic),
                           child: Text(
-                            'Wähle deinen aktuellen Studiengang, um für dich passende Events und News anzuzeigen.',
+                            l10n.onboardingStudyCourseDescription,
                             style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                             textAlign: TextAlign.center,
                           ),
@@ -320,7 +327,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 50, bottom: 10),
                             child: Text(
-                              'Datenschutz',
+                              l10n.onboardingPrivacyTitle,
                               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                             ),
                           ),
@@ -329,7 +336,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           offsetDuration: const Duration(milliseconds: 500),
                           interval: const Interval(0.08, 1, curve: Curves.easeOutCubic),
                           child: Text(
-                            firebaseDescription,
+                            l10n.onboardingFirebaseDescription,
                             style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                             textAlign: TextAlign.center,
                           ),
@@ -342,7 +349,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                'Push-Benachrichtigungen aktivieren',
+                                l10n.onboardingEnablePushNotifications,
                                 style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
                               ),
                             ),
@@ -354,7 +361,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                             interval: const Interval(0.24, 1, curve: Curves.easeOutCubic),
                             child: SingleChildScrollView(
                               child: Text(
-                                privacyText,
+                                l10n.onboardingPrivacyText,
                                 style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                                 textAlign: TextAlign.justify,
                               ),
@@ -368,7 +375,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 30, bottom: 16),
                             child: CampusTextButton(
-                              buttonText: 'Nein, möchte ich nicht.',
+                              buttonText: l10n.onboardingDecline,
                               onTap: () {
                                 firebaseAccepted = false;
                                 onboardingSliderKey.currentState?.nextPage();
@@ -381,7 +388,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           offsetDuration: const Duration(milliseconds: 500),
                           interval: const Interval(0.40, 1, curve: Curves.easeOutCubic),
                           child: CampusButton(
-                            text: 'Ja, kein Problem',
+                            text: l10n.onboardingAccept,
                             onTap: () {
                               firebaseAccepted = true;
                               onboardingSliderKey.currentState?.nextPage();
@@ -411,7 +418,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           child: Padding(
                             padding: const EdgeInsets.only(bottom: 10),
                             child: Text(
-                              'Theme',
+                              l10n.onboardingThemeTitle,
                               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                             ),
                           ),
@@ -420,7 +427,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           offsetDuration: const Duration(milliseconds: 500),
                           interval: const Interval(0.16, 1, curve: Curves.easeOutCubic),
                           child: Text(
-                            'Kontrastreich oder unauffällig. Tag oder Nacht.\nWähle dein Design.',
+                            l10n.onboardingThemeDescription,
                             style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                             textAlign: TextAlign.center,
                           ),
@@ -432,9 +439,9 @@ class OnboardingPageState extends State<OnboardingPage> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 80),
                             child: CampusSegmentedTripleControl(
-                              leftTitle: 'System',
-                              centerTitle: 'Hell',
-                              rightTitle: 'Dunkel',
+                              leftTitle: l10n.onboardingThemeSystem,
+                              centerTitle: l10n.onboardingThemeLight,
+                              rightTitle: l10n.onboardingThemeDark,
                               onChanged: changeTheme,
                             ),
                           ),
@@ -454,7 +461,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 50, bottom: 10),
                             child: Text(
-                              'Feedback',
+                              l10n.onboardingFeedbackTitle,
                               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                             ),
                           ),
@@ -463,7 +470,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           offsetDuration: const Duration(milliseconds: 500),
                           interval: const Interval(0.08, 1, curve: Curves.easeOutCubic),
                           child: Text(
-                            feedbackDescription,
+                            l10n.onboardingFeedbackDescription,
                             style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                             textAlign: TextAlign.center,
                           ),

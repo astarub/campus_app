@@ -18,6 +18,8 @@ import 'package:campus_app/pages/wallet/ticket_warning_notifier.dart';
 import 'package:campus_app/pages/wallet/widgets/stacked_card_carousel.dart';
 import 'package:campus_app/utils/widgets/custom_button.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 class CampusWallet extends StatelessWidget {
   final GlobalKey<BogestraTicketState> ticketKey;
   const CampusWallet({super.key, required this.ticketKey});
@@ -203,6 +205,7 @@ class BogestraTicketState extends State<BogestraTicket>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       decoration: BoxDecoration(
@@ -263,7 +266,7 @@ class BogestraTicketState extends State<BogestraTicket>
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Deutschlandsemesterticket',
+                                      l10n.walletTicketTitle,
                                       style: Provider.of<ThemesNotifier>(context)
                                           .currentThemeData
                                           .textTheme
@@ -280,7 +283,7 @@ class BogestraTicketState extends State<BogestraTicket>
                                     ),
                                     // in following changing to 11 font Size to fit original designed container
                                     Text(
-                                      'Geburtsdatum: ${ticketDetails['birthdate']}',
+                                      l10n.walletTicketBirthdate('${ticketDetails['birthdate']}'),
                                       style: Provider.of<ThemesNotifier>(context)
                                           .currentThemeData
                                           .textTheme
@@ -288,7 +291,7 @@ class BogestraTicketState extends State<BogestraTicket>
                                           .copyWith(color: Colors.black, fontSize: 11),
                                     ),
                                     Text(
-                                      'Von: ${ticketDetails['valid_from']}',
+                                      l10n.walletTicketValidFrom('${ticketDetails['valid_from']}'),
                                       style: Provider.of<ThemesNotifier>(context)
                                           .currentThemeData
                                           .textTheme
@@ -296,7 +299,7 @@ class BogestraTicketState extends State<BogestraTicket>
                                           .copyWith(color: Colors.black, fontSize: 11),
                                     ),
                                     Text(
-                                      'Bis: ${ticketDetails['valid_till']}',
+                                      l10n.walletTicketValidTill('${ticketDetails['valid_till']}'),
                                       style: Provider.of<ThemesNotifier>(context)
                                           .currentThemeData
                                           .textTheme
@@ -305,7 +308,7 @@ class BogestraTicketState extends State<BogestraTicket>
                                     ),
                                     if (ticketDetails['validity_region'].toString().isNotEmpty)
                                       Text(
-                                        'Geltungsbereich: ${ticketDetails['validity_region']}',
+                                        l10n.walletTicketValidityRegion('${ticketDetails['validity_region']}'),
                                         style: Provider.of<ThemesNotifier>(context)
                                             .currentThemeData
                                             .textTheme
@@ -314,7 +317,7 @@ class BogestraTicketState extends State<BogestraTicket>
                                       ),
                                     if (ticketDetails['date_issued'].toString().isNotEmpty)
                                       Text(
-                                        'Ausgestellt: ${ticketDetails['date_issued']}',
+                                        l10n.walletTicketIssued('${ticketDetails['date_issued']}'),
                                         style: Provider.of<ThemesNotifier>(context)
                                             .currentThemeData
                                             .textTheme
@@ -353,7 +356,7 @@ class BogestraTicketState extends State<BogestraTicket>
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      'Füge dein Semesterticket hinzu',
+                      l10n.walletAddSemesterTicket,
                       style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                     ),
                   ),

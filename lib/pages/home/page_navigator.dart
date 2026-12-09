@@ -8,6 +8,7 @@ import 'package:campus_app/pages/wallet/wallet_page.dart';
 import 'package:campus_app/pages/more/more_page.dart';
 import 'package:campus_app/pages/home/widgets/page_navigation_animation.dart';
 import 'package:campus_app/pages/navigation/outdoor_navigation_page.dart';
+import 'package:campus_app/l10n/l10n.dart';
 
 enum PageItem { feed, events, coupons, navigation, mensa, wallet, email, more }
 
@@ -43,6 +44,7 @@ extension PageItemConfig on PageItem {
     }
   }
 
+  @Deprecated('Use localizedTitle(context) instead')
   String get title {
     switch (this) {
       case PageItem.feed:
@@ -61,6 +63,28 @@ extension PageItemConfig on PageItem {
         return 'Email';
       case PageItem.more:
         return 'Mehr';
+    }
+  }
+
+  String localizedTitle(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (this) {
+      case PageItem.feed:
+        return l10n.navFeed;
+      case PageItem.events:
+        return l10n.navEvents;
+      case PageItem.coupons:
+        return l10n.navCoupons;
+      case PageItem.navigation:
+        return l10n.navNavigation;
+      case PageItem.mensa:
+        return l10n.navMensa;
+      case PageItem.wallet:
+        return l10n.navWallet;
+      case PageItem.email:
+        return l10n.navEmail;
+      case PageItem.more:
+        return l10n.navMore;
     }
   }
 

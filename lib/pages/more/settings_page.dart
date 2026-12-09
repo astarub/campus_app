@@ -86,10 +86,6 @@ class SettingsPageState extends State<SettingsPage> {
     });
   }
 
-  Future<void> _selectLanguage() async {
-    await LanguageSelector.show(context);
-  }
-
   // call an Alert Dialog in which the User can set their Email display Name
   Future<void> _editDisplayName() async {
     final l10n = AppLocalizations.of(context)!;
@@ -154,7 +150,7 @@ class SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final currentSettings = Provider.of<SettingsHandler>(context).currentSettings;
-    final currentLanguageLabel = currentSettings.languageCode == 'en' ? 'English' : 'Deutsch';
+    final currentLanguageLabel = LanguageSelector.labelFor(currentSettings.languageCode);
 
     return Scaffold(
       backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
@@ -273,7 +269,7 @@ class SettingsPageState extends State<SettingsPage> {
                     buttonText: l10n.settingsChange,
                     width: 90,
                     height: 45,
-                    onTap: _selectLanguage,
+                    onTap: () => LanguageSelector.show(context),
                   ),
                   LeadingButton(
                     text: l10n.settingsStartPageNavbar,

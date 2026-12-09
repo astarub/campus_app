@@ -63,6 +63,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
@@ -77,7 +78,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                 Padding(
                   padding: EdgeInsets.only(top: Platform.isAndroid ? 10 : 0, bottom: 40),
                   child: Text(
-                    'Einstellungen & Mehr',
+                    l10n.moreTitle,
                     style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                   ),
                 ),
@@ -97,7 +98,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                             onTap: () => openLink(context, 'https://asta-bochum.de/kulturcafe/'),
                           ),
                           ExternalLinkButton(
-                            title: 'Fahrradwerkstatt',
+                            title: l10n.moreBikeWorkshop,
                             leadingIconPath: 'assets/img/asta_logo.png',
                             onTap: () => openLink(context, 'https://asta-bochum.de/fahrradwerkstatt/'),
                           ),
@@ -107,12 +108,12 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                             onTap: () => openLink(context, 'https://asta-bochum.de/repair-cafe/'),
                           ),
                           ExternalLinkButton(
-                            title: 'Sozialberatung',
+                            title: l10n.moreSocialCounseling,
                             leadingIconPath: 'assets/img/asta_logo.png',
                             onTap: () => openLink(context, 'https://asta-bochum.de/sozialberatung/'),
                           ),
                           ExternalLinkButton(
-                            title: 'Tanzkreis',
+                            title: l10n.moreDanceClub,
                             leadingIconPath: 'assets/img/asta_logo.png',
                             onTap: () => openLink(context, 'https://asta-bochum.de/tanzkreis/'),
                           ),
@@ -161,7 +162,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
 
                       // RUB links
                       ButtonGroup(
-                        headline: 'Nützliche Links',
+                        headline: l10n.moreSectionUsefulLinks,
                         buttons: [
                           ExternalLinkButton(
                             title: 'RubMail',
@@ -196,7 +197,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                             ),
                           ),
                           ExternalLinkButton(
-                            title: 'Hochschulsport',
+                            title: l10n.moreUniversitySports,
                             leadingIconPath: 'assets/img/icons/hochschulsport_icon.png',
                             onTap: () => openLink(
                               context,
@@ -204,7 +205,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                             ),
                           ),
                           ExternalLinkButton(
-                            title: 'Was tun bei Diskriminierung?',
+                            title: l10n.moreAntiDiscrimination,
                             leadingIconPath: 'assets/img/icons/info.svg',
                             onTap: () => openLink(
                               context,
@@ -215,15 +216,15 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                       ),
                       // Gesundheitspartner Techniker Krankenkasse
                       ButtonGroup(
-                        headline: 'Gesundheitspartner - Techniker Krankenkasse',
+                        headline: l10n.moreSectionHealthPartner,
                         buttons: [
                           ExternalLinkButton(
-                            title: 'Marc Rohde (Hochschulberater)',
+                            title: l10n.moreHealthAdvisor,
                             leadingIconPath: 'assets/img/icons/tk_icon.svg',
                             onTap: () => openLink(context, 'https://www.tk.de/kontakt/marc.rohde'),
                           ),
                           ExternalLinkButton(
-                            title: 'TK-TerminService',
+                            title: l10n.moreTkAppointmentService,
                             leadingIconPath: 'assets/img/icons/tk_icon.svg',
                             onTap: () => openLink(context, 'https://www.tk.de/service/form/2028156/terminservice.form'),
                           ),
@@ -231,10 +232,10 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                       ),
                       // Additional sites and links
                       ButtonGroup(
-                        headline: 'Sonstiges',
+                        headline: l10n.moreSectionOther,
                         buttons: [
                           ExternalLinkButton(
-                            title: 'Einstellungen',
+                            title: l10n.settingsTitle,
                             leadingIconPath: 'assets/img/icons/settings.svg',
                             trailingIconPath: 'assets/img/icons/chevron-right.svg',
                             onTap: () {
@@ -248,7 +249,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                           ),
                           // Privacy
                           ExternalLinkButton(
-                            title: 'Datenschutz',
+                            title: l10n.morePrivacyPolicy,
                             leadingIconPath: 'assets/img/icons/info.svg',
                             trailingIconPath: 'assets/img/icons/chevron-right.svg',
                             onTap: () {
@@ -262,7 +263,7 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                           ),
                           // Imprint
                           ExternalLinkButton(
-                            title: 'Impressum',
+                            title: l10n.moreImprint,
                             leadingIconPath: 'assets/img/icons/info.svg',
                             trailingIconPath: 'assets/img/icons/chevron-right.svg',
                             onTap: () {
@@ -273,14 +274,14 @@ class MorePageState extends State<MorePage> with AutomaticKeepAliveClientMixin<M
                             },
                           ),
                           ExternalLinkButton(
-                            title: 'Verwendete Ressourcen',
+                            title: l10n.moreUsedResources,
                             leadingIconPath: 'assets/img/icons/info.svg',
                             trailingIconPath: 'assets/img/icons/chevron-right.svg',
                             onTap: () => showLicensePage(context: context),
                           ),
                           // Feedback
                           ExternalLinkButton(
-                            title: 'Feedback',
+                            title: l10n.moreFeedback,
                             leadingIconPath: 'assets/img/icons/message-square.svg',
                             onTap: () =>
                                 openLink(context, 'https://next.asta-bochum.de/apps/forms/s/QB2resxiSwf5atFaNsp2eEgY'),

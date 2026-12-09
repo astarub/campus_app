@@ -13,6 +13,8 @@ import 'package:campus_app/utils/widgets/campus_icon_button.dart';
 import 'package:campus_app/utils/widgets/empty_state_placeholder.dart';
 import 'package:campus_app/utils/widgets/animated_number.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 class MensaBalancePage extends StatefulWidget {
   const MensaBalancePage({super.key});
 
@@ -27,6 +29,10 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
   double lastTransaction = 0;
 
   late AnimationController successAnimationController;
+
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        Locale(Provider.of<SettingsHandler>(context, listen: false).currentSettings.languageCode),
+      );
 
   void saveMensaCardData(double scannedBalance, double lastTransaction) {
     final Settings newSettings = Provider.of<SettingsHandler>(context, listen: false).currentSettings.copyWith(
@@ -50,6 +56,7 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
   }
 
   Future<void> transceiveMensaBalance() async {
+    final l10n = _l10n;
     try {
       // Select application
       await FlutterNfcKit.transceive(
@@ -96,17 +103,18 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
 
       saveMensaCardData(cardBalance, lastTransaction);
 
-      if (Platform.isIOS) await FlutterNfcKit.finish(iosAlertMessage: 'Mensakarte erkannt!');
+      if (Platform.isIOS) await FlutterNfcKit.finish(iosAlertMessage: l10n.mensaBalanceCardDetected);
     } catch (e) {
       debugPrint('Error while scanning mensa card. Trying again...');
-      await Fluttertoast.showToast(msg: 'Fehler beim Auslesen!', timeInSecForIosWeb: 3, gravity: ToastGravity.BOTTOM);
+      await Fluttertoast.showToast(
+          msg: l10n.mensaBalanceReadError, timeInSecForIosWeb: 3, gravity: ToastGravity.BOTTOM);
     }
   }
-
 
   /// Initialises the NFC session and starts scanning for a tag, if NFC is activated on the device.
   /// If a tag was scanned, it's parsed to display the current card balance.
   Future<void> initialiseNFC() async {
+    final l10n = _l10n;
     final NFCAvailability availability = await FlutterNfcKit.nfcAvailability;
     if (availability != NFCAvailability.available) {
       debugPrint('NFC not activated on device.');
@@ -122,8 +130,8 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
           scannedTag = await FlutterNfcKit.poll(
             timeout: const Duration(seconds: 10),
             readIso15693: false,
-            iosMultipleTagMessage: 'Mehrere NFC-Tags gefunden! Versuche es noch einmal.',
-            iosAlertMessage: 'Scanne deine Karte.',
+            iosMultipleTagMessage: l10n.mensaBalanceMultipleTags,
+            iosAlertMessage: l10n.mensaBalanceScanPrompt,
           );
         } catch (e) {
           switch (e.runtimeType) {
@@ -146,8 +154,8 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
             scannedTag = await FlutterNfcKit.poll(
               timeout: const Duration(seconds: 10),
               readIso15693: false,
-              iosMultipleTagMessage: 'Mehrere NFC-Tags gefunden! Versuche es noch einmal.',
-              iosAlertMessage: 'Scanne deine Karte.',
+              iosMultipleTagMessage: l10n.mensaBalanceMultipleTags,
+              iosAlertMessage: l10n.mensaBalanceScanPrompt,
             );
           } catch (e) {
             switch (e.runtimeType) {
@@ -191,6 +199,7 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
       body: Padding(
@@ -210,7 +219,7 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
                     ),
                     Align(
                       child: Text(
-                        'Mensa Guthaben',
+                        l10n.walletMensaBalance,
                         style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
                       ),
                     ),
@@ -245,7 +254,7 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      'Guthaben: ',
+                                      l10n.mensaBalanceLabel,
                                       style:
                                           Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
                                     ),
@@ -270,7 +279,7 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
                                 // Last transaction
                                 Padding(
                                   padding: const EdgeInsets.only(top: 10),
-                                  child: Text('Letzte Abbuchung: -${lastTransaction.toStringAsFixed(2)} €'),
+                                  child: Text(l10n.mensaBalanceLastTransaction(lastTransaction.toStringAsFixed(2))),
                                 ),
                               ],
                             ),
@@ -293,9 +302,9 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
                                   )
                                 else
                                   Lottie.asset('assets/animations/nfc-dark.json'),
-                                const EmptyStatePlaceholder(
-                                  title: 'Karte scannen',
-                                  text: 'Halte deinen Studierendenausweis an dein Smartphone, um ihn zu scannen.',
+                                EmptyStatePlaceholder(
+                                  title: l10n.mensaBalanceScanTitle,
+                                  text: l10n.mensaBalanceScanDescription,
                                 ),
                               ],
                             ),
@@ -303,9 +312,9 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
                         ],
                       ],
                     )
-                  : const EmptyStatePlaceholder(
-                      title: 'NFC deaktiviert',
-                      text: 'Um dein AKAFÖ Guthaben auslesen zu können, muss NFC aktiviert sein.',
+                  : EmptyStatePlaceholder(
+                      title: l10n.mensaBalanceNfcDisabledTitle,
+                      text: l10n.mensaBalanceNfcDisabledDescription,
                     ),
             ),
             if (Provider.of<SettingsHandler>(context).currentSettings.lastMensaBalance != null &&
@@ -316,10 +325,14 @@ class _MensaBalancePageState extends State<MensaBalancePage> with TickerProvider
                 child: Column(
                   children: [
                     Text(
-                      'Letztes Guthaben: ${Provider.of<SettingsHandler>(context).currentSettings.lastMensaBalance} €',
+                      l10n.mensaBalanceLastBalance(
+                        '${Provider.of<SettingsHandler>(context).currentSettings.lastMensaBalance}',
+                      ),
                     ),
                     Text(
-                      'Letzte gescannte Abbuchung: -${Provider.of<SettingsHandler>(context).currentSettings.lastMensaTransaction} €',
+                      l10n.mensaBalanceLastScannedTransaction(
+                        '${Provider.of<SettingsHandler>(context).currentSettings.lastMensaTransaction}',
+                      ),
                     ),
                   ],
                 ),

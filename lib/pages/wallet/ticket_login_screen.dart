@@ -13,6 +13,8 @@ import 'package:campus_app/utils/widgets/campus_icon_button.dart';
 import 'package:campus_app/utils/widgets/campus_textfield.dart';
 import 'package:campus_app/utils/widgets/campus_button.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 class TicketLoginScreen extends StatefulWidget {
   final void Function() onTicketLoaded;
   const TicketLoginScreen({super.key, required this.onTicketLoaded});
@@ -37,6 +39,7 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Provider.of<ThemesNotifier>(context).currentThemeData.colorScheme.surface,
       body: Padding(
@@ -76,7 +79,7 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
                   const Padding(padding: EdgeInsets.only(top: 30)),
                   CampusTextField(
                     textFieldController: usernameController,
-                    textFieldText: 'RUB LoginID',
+                    textFieldText: l10n.ticketLoginRubId,
                     onTap: () {
                       setState(() {
                         showErrorMessage = false;
@@ -87,7 +90,7 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
                   CampusTextField(
                     textFieldController: passwordController,
                     obscuredInput: true,
-                    textFieldText: 'RUB Passwort',
+                    textFieldText: l10n.ticketLoginRubPassword,
                     onTap: () {
                       setState(() {
                         showErrorMessage = false;
@@ -121,13 +124,13 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
                   ],
                   const Padding(padding: EdgeInsets.only(top: 15)),
                   CampusButton(
-                    text: 'Login',
+                    text: l10n.login,
                     onTap: () async {
                       final NavigatorState navigator = Navigator.of(context);
 
                       if (usernameController.text.isEmpty || passwordController.text.isEmpty) {
                         setState(() {
-                          errorMessage = 'Bitte fülle beide Felder aus!';
+                          errorMessage = l10n.ticketLoginFillBothFields;
                           showErrorMessage = true;
                         });
                         return;
@@ -135,7 +138,7 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
 
                       if (await walletUtils.hasNetwork() == false) {
                         setState(() {
-                          errorMessage = 'Überprüfe deine Internetverbindung!';
+                          errorMessage = l10n.ticketLoginCheckInternet;
                           showErrorMessage = true;
                         });
                         return;
@@ -160,14 +163,14 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
                         navigator.pop();
                       } on InvalidLoginIDAndPasswordException {
                         setState(() {
-                          errorMessage = 'Falsche LoginID und/oder Passwort!';
+                          errorMessage = l10n.ticketLoginInvalidCredentials;
                           showErrorMessage = true;
                         });
                       } catch (e) {
                         final ticketLoaded = await ticketRepository.getAztecCode();
 
                         setState(() {
-                          errorMessage = 'Fehler beim Laden des Tickets!';
+                          errorMessage = l10n.ticketLoginLoadError;
                           showErrorMessage = true;
                           if (ticketLoaded != null) context.read<TicketWarningNotifier>().set(true);
                         });
@@ -202,7 +205,7 @@ class _TicketLoginScreenState extends State<TicketLoginScreen> {
                       SizedBox(
                         width: 320,
                         child: Text(
-                          'Deine Daten werden verschlüsselt auf deinem Gerät gespeichert und nur bei der Anmeldung an die RUB gesendet.',
+                          l10n.ticketLoginDataPrivacyNote,
                           style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.labelSmall!.copyWith(
                                 color: Provider.of<ThemesNotifier>(context).currentTheme == AppThemes.light
                                     ? Colors.black

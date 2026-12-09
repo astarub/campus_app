@@ -1,4 +1,14 @@
-const List<Map<String, String>> faqEntries = [
+List<Map<String, String>> getFaqEntries(String languageCode) {
+  switch (languageCode) {
+    case 'de':
+      return faqEntriesDe;
+    case 'en':
+    default:
+      return faqEntriesEn;
+  }
+}
+
+const List<Map<String, String>> faqEntriesDe = [
   {
     'title': 'Anwesenheitspflicht',
     'content': '''
@@ -61,8 +71,8 @@ const List<Map<String, String>> faqEntries = [
   {
     'title': 'eCampus',
     'content': '''
-      eCampus ist ein zentrales Verwaltungsportal für Studenten. Dort kann nach der Anmedlung das Semesterticket abgerufen 
-      werden oder auch der zu zahlende Semesterbeitrag eingesehen werden. Weitere Informationen findne sich unter 
+      eCampus ist ein zentrales Verwaltungsportal für Studenten. Dort kann nach der Anmeldung das Semesterticket abgerufen 
+      werden oder auch der zu zahlende Semesterbeitrag eingesehen werden. Weitere Informationen finden sich unter 
       <a href="https://www.it-services.ruhr-uni-bochum.de/services/ecampus.html.de">
       https://www.it-services.ruhr-uni-bochum.de/services/ecampus.html.de</a>
     ''',
@@ -87,7 +97,7 @@ const List<Map<String, String>> faqEntries = [
       insbesondere durch die Berücksichtigung benachteiligter Personengruppen, denen eine soziale Ungleichheit und mangelnde 
       Chancengleichheit infolge einer studienerschwerenden gesundheitlichen Beeinträchtigung vorausgeht. Wir an der RUB sind 
       bestrebt die Chancen und das Recht auf Bildung für alle Menschen gleich zu gestalten. An der RUB gibt es diverse Initiativen, 
-      die euch in diesen Belangen mit Rat und Tat zu Seite stehen. Unser „Autonomes Referat für Menschen mit Behinderungen und 
+      die euch in diesen Belangen mit Rat und Tat zur Seite stehen. Unser „Autonomes Referat für Menschen mit Behinderungen und 
       sämtlichen Beeinträchtigungen“ ist hierzu neben dem „BZI“ des AkaFö, dem Beratungszentrum zur Inklusion Behinderter, eure 
       erste Anlaufstelle. Neu ist das Förderprojekt „Inklusive Hochschule“, das sich dem Ziel verschrieben hat, Studierenden 
       mit Behinderung oder chronischer Erkrankung die gleichberechtigte Teilhabe am Studium zu ermöglichen. Dorthin könnt 
@@ -109,14 +119,14 @@ const List<Map<String, String>> faqEntries = [
   {
     'title': 'Nachteilsausgleich',
     'content': '''
-        Ein „Nachteilsausgleich“ bezeichnet im sozialrechtlichen Sinne die Ansprüche auf Hilfe und Ausgleich, die einem 
-        jeden Studierenden mit Beeinträchtigungen unter bestimmten Voraussetzungen zustehen. Umfasst werden hinsichtlich 
-        des Studiums an der RUB dabei Lehr- und Prüfungsbedingungen des jeweiligen Studiengangs. Neben der Verlängerung 
-        der Schreibzeit bei Klausuren können insbesondere flexible Pausenregelungen, die Notwendigkeit bestimmter technischer, 
-        elektronischer oder sonstiger apparativer Hilfen sowie einer Veränderung der Arbeitsplatzorganisation berücksichtigt 
-        werden. Unser „Autonomes Referat für Menschen mit Behinderungen und sämtlichen Beeinträchtigungen“ ist hierzu neben 
-        dem „BZI“ des AkaFö, dem Beratungszentrum zur Inklusion Behinderter, eure erste Anlaufstelle. Hier erhaltet ihr 
-        Beratungsangebote und eine erste Hilfe und Information zu euren Möglichkeiten an der RUB.
+      Ein „Nachteilsausgleich“ bezeichnet im sozialrechtlichen Sinne die Ansprüche auf Hilfe und Ausgleich, die einem 
+      jeden Studierenden mit Beeinträchtigungen unter bestimmten Voraussetzungen zustehen. Umfasst werden hinsichtlich 
+      des Studiums an der RUB dabei Lehr- und Prüfungsbedingungen des jeweiligen Studiengangs. Neben der Verlängerung 
+      der Schreibzeit bei Klausuren können insbesondere flexible Pausenregelungen, die Notwendigkeit bestimmter technischer, 
+      elektronischer oder sonstiger apparativer Hilfen sowie einer Veränderung der Arbeitsplatzorganisation berücksichtigt 
+      werden. Unser „Autonomes Referat für Menschen mit Behinderungen und sämtlichen Beeinträchtigungen“ ist hierzu neben 
+      dem „BZI“ des AkaFö, dem Beratungszentrum zur Inklusion Behinderter, eure erste Anlaufstelle. Hier erhaltet ihr 
+      Beratungsangebote und eine erste Hilfe und Information zu euren Möglichkeiten an der RUB.
     ''',
   },
   {
@@ -171,7 +181,7 @@ const List<Map<String, String>> faqEntries = [
       Für das Mitführen des Tickets auf einem digitalen Endgerät (z.B. Smartphone, Tablet, Laptop) gilt:
       Das Gerät muss bei Nutzung der Angebote geladen und voll funktionsfähig sein
       Bestimmte Ticketmerkmale müssen darstellbar sein: Name, Geburtsdatum, QR-Code
-      Falls du dein Ticket vergessen hast und kontrolliert wirst, so gilt dies nicht als Schwarzfahren. Du musst später dein Deutschland-Semesterticket vorzeigen und eine Verwaltungsgebühr zahlen. Die Gebühr ist abhängig vom jeweiligen Verkehrsbetrieb und liegt in der Regel zwischen 4 und 8 Euro. Das gültige Ticket muss dann meist innerhalb von 7 Tagen nach gezeigt werden.
+      Falls du dein Ticket vergessen hast und kontrolliert wirst, so gilt dies nicht als Schwarzfahren. Du musst später dein Deutschland-Semesterticket vorzeigen und eine Verwaltungsgebühr zahlen. Die Gebühr ist abhängig vom jeweiligen Verkehrsbetrieb und liegt in der Regel zwischen 4 und 8 Euro. Das gültige Ticket muss dann meist innerhalb von 7 Tagen nachgezeigt werden.
       
       Es ist keine Fahrrad- und Personenmitnahme möglich. 
       Für die Fahrradmitnahme muss eine Erweiterung hinzugebucht werden (z.B. Fahrradticket für 24h, NRWupgrade Fahrrad für die Nutzung in NRW).
@@ -188,14 +198,14 @@ const List<Map<String, String>> faqEntries = [
       Der Betrag beläuft sich im Sommersemester 2024 auf insgesamt 325 €. 
       Enthalten sind 125 € für das Akademische Förderungswerk (AKAFÖ), welches z.B. für die Mensa und Wohnheime zuständig 
       ist, 176,4 € (regulär) für das Semesterticket sowie 23,6 € für die Studierendenschaft der RUB (AStA).
-      ''',
+    ''',
   },
   {
     'title': 'Studierendensekretariat',
     'content': '''
-      'Das Studierendensekretariat (Gebäude SSC, Ebene 0, Raum 229) sowie die Infopoints, die über den Campus verteilt 
+      Das Studierendensekretariat (Gebäude SSC, Ebene 0, Raum 229) sowie die Infopoints, die über den Campus verteilt 
       sind, sind Anlaufstellen für Studierende zur Information rund um die Organisation des Studiums. Für weitere 
-      Informationen und den einzelnen Standorten verweisen wir auf folgende Links: 
+      Informationen und die einzelnen Standorte verweisen wir auf folgende Links: 
       <a href="https://rub.de/campusservice/standorte">Standorte</a> und <a href="https://rub.de/studierendensekretariat">
       Studierendensekretariat</a>
     ''',
@@ -265,6 +275,237 @@ const List<Map<String, String>> faqEntries = [
       Die Ruhr-Universität verfügt über eine Leitwarte, die 24 Stunden besetzt und über die Nummer durchgehend erreichbar 
       ist. Bei Notfällen alarmiert sie Feuerwehr, Notarzt oder Polizei und zuständige Stellen innerhalb der Universität. 
       Speichert euch die Notruf-Nummer am besten in euer Handy ein: <a href="tel:+492343223333">0234 3223333</a>
+    ''',
+  },
+];
+
+const List<Map<String, String>> faqEntriesEn = [
+  {
+    'title': 'Accessibility',
+    'content': '''
+      Accessibility means designing environments and infrastructure so that people with disabilities or impairments can 
+      use them without additional assistance. Studying with an impairment can be challenging in many ways, which is why 
+      RUB runs initiatives to simplify everyday university life and make it accessible to every student. Our "Autonomous 
+      Department for Students with Disabilities and Impairments" and the BZI (Counseling Center for the Inclusion of People 
+      with Disabilities) at AKAFÖ are your first points of contact for an overview of available support. For example, the 
+      University Library (UB) offers a literature acquisition service to support accessibility. More information is available at 
+      <a href="https://uni.ruhr-uni-bochum.de/de/inklusion">https://uni.ruhr-uni-bochum.de/de/inklusion</a>.
+    ''',
+  },
+  {
+    'title': 'AStA Messenger',
+    'content': '''
+      You can reach us for general questions on WhatsApp via the mobile number 
+      <a href="https://wa.me/4915222614240">+49 152 22614240</a>.
+    ''',
+  },
+  {
+    'title': 'Compensation for Disadvantages (Nachteilsausgleich)',
+    'content': '''
+      "Nachteilsausgleich" refers to legal entitlements to support and adjustments available under certain conditions to 
+      students with disabilities or chronic illnesses. At RUB, this covers teaching and examination conditions within your 
+      degree program. In addition to extended exam writing times, flexible break arrangements, technical or electronic aids, 
+      and adjustments to workplace organization can be granted. Our "Autonomous Department for Students with Disabilities and 
+      Impairments" and the BZI at AKAFÖ are your first points of contact for counseling and information on your options at RUB.
+    ''',
+  },
+  {
+    'title': 'Courses & Lectures',
+    'content': '''
+      The course formats in your degree program may differ from those in other fields. In lectures (Vorlesungen), a lecturer 
+      typically presents material to a large audience. Working groups (Arbeitsgemeinschaften), exercises (Übungen), tutorials 
+      (Tutorien), and seminars (Seminare) usually have smaller groups and focus on learning academic methods in your discipline. 
+      Tutorials are often led by experienced students to help ease the transition from school to university. Which coursework 
+      you must complete depends on your examination regulations. If you want to report issues with teaching or digital courses, 
+      you can use the AStA reporting tool: 
+      <a href="https://asta-bochum.de/melder-fuer-probleme-mit-digitaler-lehre/">
+      https://asta-bochum.de/melder-fuer-probleme-mit-digitaler-lehre/</a>
+    ''',
+  },
+  {
+    'title': 'Coursework & Exams',
+    'content': '''
+      You can check your subject's module handbook, the course catalog, or eCampus to see which coursework and exams are 
+      required for a course. There are both graded and ungraded courses. Most assessments consist of written exams, 
+      presentations, and/or term papers.
+    ''',
+  },
+  {
+    'title': 'Credit Points',
+    'content': '''
+      Credit Points (CP) are awarded for every completed academic assessment. You need a certain number of CPs to finish 
+      modules and ultimately register for your final exams. One CP corresponds to a workload of 30 hours, including class time 
+      as well as preparation and review. Check your examination regulations to see how many CPs a course awards.
+    ''',
+  },
+  {
+    'title': 'eCampus',
+    'content': '''
+      eCampus is the central administration portal for students. After logging in, you can access your semester ticket or 
+      view your semester contribution fee. More information can be found at 
+      <a href="https://www.it-services.ruhr-uni-bochum.de/services/ecampus.html.de">
+      https://www.it-services.ruhr-uni-bochum.de/services/ecampus.html.de</a>
+    ''',
+  },
+  {
+    'title': 'ECTS',
+    'content': '''
+      The European Credit Transfer and Accumulation System (ECTS) allows credits earned at one higher education institution 
+      to be recognized toward a degree at another institution. ECTS credits represent learning based on defined learning 
+      outcomes and their associated workload. They help students moving between countries have their academic qualifications 
+      and study periods recognized abroad. More info: 
+      <a href="https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/european-credit-transfer-and-accumulation-system">
+      European Commission – ECTS</a>
+    ''',
+  },
+  {
+    'title': 'Examination Regulations',
+    'content': '''
+      Your program's examination regulations (Prüfungsordnung) list all assessments you must complete to graduate. They also 
+      specify whether and how many times you can retake or postpone a failed exam. Reviewing your examination regulations 
+      early is strongly recommended for planning your studies and graduation!
+    ''',
+  },
+  {
+    'title': 'Housing',
+    'content': '''
+      For students looking for a new place to live, AKAFÖ operates 21 student residences located close to RUB, offering 
+      apartments, single rooms on shared floors, and shared flats (WGs). There are also privately run dormitories. Outside 
+      of dorms, Bochum's housing market is generally more affordable than in many other university cities, making it easier 
+      to find a flat or shared apartment nearby. You can find helpful resources at 
+      <a href="https://akafoe.de/wohnen">https://akafoe.de/wohnen</a> and 
+      <a href="https://asta-bochum.de/wohnungsboerse/">https://asta-bochum.de/wohnungsboerse</a>.
+    ''',
+  },
+  {
+    'title': 'Inclusion',
+    'content': '''
+      By inclusion, we mean the participation of all people in society, with particular focus on supporting groups facing 
+      barriers due to health impairments or disabilities. At RUB, we strive to make educational opportunities equal for 
+      everyone. Your first points of contact are our "Autonomous Department for Students with Disabilities and Impairments" 
+      and AKAFÖ's BZI. You can also reach out to the "Inclusive University" project with feedback, praise, or suggestions 
+      (e.g. via email at <a href="mailto:inklusion@rub.de">inklusion@rub.de</a>). Further information is available at 
+      <a href="https://uni.ruhr-uni-bochum.de/de/inklusion">https://uni.ruhr-uni-bochum.de/de/inklusion</a>, and the Central 
+      Student Advisory Service (ZSB) can also offer initial guidance.
+    ''',
+  },
+  {
+    'title': 'Lab Practicals',
+    'content': '''
+      Completing lab practicals (Labor-Praktika) is especially common in natural sciences, engineering, and medicine programs. 
+      Introductory sessions and safety briefings are provided, and additional requirements may apply. Check your department's 
+      or chair's website for details.
+    ''',
+  },
+  {
+    'title': 'Libraries',
+    'content': '''
+      RUB's library system consists of the central University Library (UB) and specialized departmental libraries across 
+      campus. They provide spaces for studying, researching papers, and preparing for exams. Each library has its own 
+      borrowing rules and opening hours. The UB is open Mon–Fri from 8:00 to 23:00 and Sat–Sun from 10:00 to 19:00, offering 
+      many workspaces with and without PCs. Lockers require a €2 coin, or you can pick up a free AStA locker token from the 
+      AStA Service Office. A list of all departmental libraries and further details can be found at 
+      <a href="https://www.ub.rub.de">https://www.ub.rub.de</a>.
+    ''',
+  },
+  {
+    'title': 'Mandatory Attendance',
+    'content': '''
+      General mandatory attendance at NRW universities was abolished in October 2014 under the NRW Higher Education Future 
+      Act. In principle, coursework credit cannot depend solely on attendance. Exceptions apply mainly to excursions, 
+      language courses, lab practicals, practical exercises, and comparable formats. If mandatory attendance is demanded 
+      in one of your courses despite this prohibition, you can report it here: 
+      <a href="https://asta-bochum.de/anwesenheitspflicht">https://asta-bochum.de/anwesenheitspflicht</a>
+    ''',
+  },
+  {
+    'title': 'Optionalbereich (Elective Studies)',
+    'content': '''
+      In addition to courses in your main bachelor's subject, you must take a certain number of interdisciplinary courses in 
+      the Optionalbereich. You can choose largely according to your interests from humanities, social sciences, natural 
+      sciences, foreign languages, presentation and communication skills, IT, and teaching-related modules. More info: 
+      <a href="https://rub.de/optionalbereich/">https://rub.de/optionalbereich/</a>
+    ''',
+  },
+  {
+    'title': 'Registrar\'s Office (Studierendensekretariat)',
+    'content': '''
+      The Registrar's Office (SSC building, level 0, room 229) and the Infopoints across campus are your main contacts for 
+      administrative questions about organizing your studies. For locations and more information, visit 
+      <a href="https://rub.de/campusservice/standorte">Locations</a> and 
+      <a href="https://rub.de/studierendensekretariat">Studierendensekretariat</a>.
+    ''',
+  },
+  {
+    'title': 'Room of Silence (Raum der Stille)',
+    'content': '''
+      The "Room of Silence" offers a space for interfaith spiritual needs and individual prayer, as well as for people who 
+      seek quiet for non-religious reasons to support their health and well-being. It fosters an atmosphere of mutual 
+      respect and appreciation for diversity. The room is located in the Mensa building on the Rote Beete level.
+    ''',
+  },
+  {
+    'title': 'RUB Central Emergency Number',
+    'content': '''
+      Ruhr-Universität Bochum has a central control center (Leitwarte) staffed 24 hours a day. In an emergency, it alerts 
+      the fire brigade, emergency medical services, police, and relevant university personnel. Save the emergency number 
+      in your phone: <a href="tel:+492343223333">0234 3223333</a>
+    ''',
+  },
+  {
+    'title': 'Semester Ticket',
+    'content': '''
+      The Deutschland-Semesterticket is valid nationwide for local and regional public transport (buses, trams, subways, 
+      S-Bahn, regional trains RB and RE in 2nd class). Taking bicycles or additional passengers is not included.
+      Long-distance trains (IC/EC, ICE) may generally not be used unless specifically opened due to major delays of regional trains.
+      The ticket is valid from April 1 to September 30 (summer semester) and October 1 to March 31 (winter semester)—make 
+      sure to re-register in time to extend it.
+
+      Your ticket is only valid together with an official photo ID (national ID card or passport). Due to nationwide fare 
+      regulations, it is only valid in digital form (downloaded in your phone wallet or opened online in the RIDE Ticketing Campus Portal).
+
+      When carrying the ticket on a digital device (smartphone, tablet, laptop):
+      Your device must be charged and fully functional, and key details (name, date of birth, QR code) must be clearly readable.
+      If you forget your ticket during an inspection, it does not count as fare evasion—you can present your valid ticket 
+      later (usually within 7 days) and pay a small administrative fee (typically €4–€8 depending on the transit operator).
+
+      For taking a bicycle, an add-on ticket must be booked separately (e.g. a 24h bike ticket or NRWupgrade Fahrrad).
+
+      <a href="https://asta-bochum.de/informationen-zum-deutschland-semesterticket-ab-dem-sommersemester-2024/">More Info</a>
+
+      <a href="https://abo.ride-ticketing.de/app/login?partnerId=61b1cbf4604e623aef325ef0e4226cea">Booking / Info</a>
+    ''',
+  },
+  {
+    'title': 'Social Contribution (Semester Fee)',
+    'content': '''
+      The social contribution (Sozialbeitrag) is a mandatory fee paid by every student each semester. 
+      In Summer Semester 2024, the total amount is €325: €125 for AKAFÖ (which operates the Mensa and student housing), 
+      €176.40 (regular) for the semester ticket, and €23.60 for the student body of RUB (AStA).
+    ''',
+  },
+  {
+    'title': 'TeamSpeak',
+    'content': '''
+      The AStA TeamSpeak server (TS³) offers a direct way for students to get in touch with the AStA. Simply connect using "AStARUB".
+    ''',
+  },
+  {
+    'title': 'UNIC',
+    'content': '''
+      Ruhr-Universität Bochum is part of the international university alliance UNIC – "European University of Post-Industrial 
+      Cities". This alliance of eight universities promotes student mobility and social inclusion, strengthening cooperation 
+      in teaching, research, and knowledge transfer across a shared European campus. Alongside RUB, UNIC includes universities 
+      in Bilbao, Cork, Istanbul, Liège, Oulu, Rotterdam, and Zagreb.
+    ''',
+  },
+  {
+    'title': 'Zoom',
+    'content': '''
+      Zoom is one option for attending courses virtually. Check with your faculty to see which platforms your lecturers prefer. 
+      Information on joining and hosting Zoom video conferences is available at 
+      <a href="https://it-services.ruhr-uni-bochum.de/bk/zoom.html.de">
+      https://it-services.ruhr-uni-bochum.de/bk/zoom.html.de</a>.
     ''',
   },
 ];

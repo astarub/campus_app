@@ -7,6 +7,18 @@ import 'package:campus_app/l10n/l10n.dart';
 // Settings of the App + the language selection
 
 class LanguageSelector {
+  static String labelFor(String languageCode) {
+    switch (languageCode) {
+      case 'en':
+        return 'English';
+      case 'ar':
+        return 'العربية';
+      case 'de':
+      default:
+        return 'Deutsch';
+    }
+  }
+
   // to allow user the language selection
   static Future<void> show(BuildContext context) async {
     //get translation of the currently choosen language

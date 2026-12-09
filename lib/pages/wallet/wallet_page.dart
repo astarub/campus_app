@@ -15,6 +15,8 @@ import 'package:campus_app/pages/wallet/widgets/leitwarte_button.dart';
 import 'package:campus_app/pages/wallet/widgets/wallet.dart';
 import 'package:campus_app/utils/widgets/bubble_service.dart';
 
+import 'package:campus_app/l10n/l10n.dart';
+
 class WalletPage extends StatefulWidget {
   final GlobalKey<AnimatedEntryState> pageEntryAnimationKey;
   final GlobalKey<AnimatedExitState> pageExitAnimationKey;
@@ -40,6 +42,7 @@ class _WalletPageState extends State<WalletPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final l10n = AppLocalizations.of(context)!;
 
     final showTicketWarning = context.watch<TicketWarningNotifier>().showWarning;
 
@@ -51,7 +54,7 @@ class _WalletPageState extends State<WalletPage>
           Container(
             padding: EdgeInsets.only(top: Platform.isAndroid ? 14 : 0, bottom: 20),
             child: Text(
-              'Wallet',
+              l10n.navWallet,
               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.displayMedium,
             ),
           ),
@@ -70,7 +73,7 @@ class _WalletPageState extends State<WalletPage>
                   if (ticketLoaded != null && context.mounted) {
                     BubbleService().show(
                       context,
-                      message: 'Ticket aktualisiert!',
+                      message: l10n.walletTicketUpdated,
                       top: 98,
                     );
                   }
@@ -118,7 +121,7 @@ class _WalletPageState extends State<WalletPage>
                                               Column(
                                                 children: [
                                                   Text(
-                                                    'Ticket ist eventuell abgelaufen!',
+                                                    l10n.walletTicketExpiredWarning,
                                                     style: Provider.of<ThemesNotifier>(context)
                                                         .currentThemeData
                                                         .textTheme
@@ -128,7 +131,7 @@ class _WalletPageState extends State<WalletPage>
                                                         ),
                                                   ),
                                                   Text(
-                                                    'Gebe deine Login Daten erneut ein.',
+                                                    l10n.walletReenterLogin,
                                                     style: Provider.of<ThemesNotifier>(context)
                                                         .currentThemeData
                                                         .textTheme
@@ -163,7 +166,7 @@ class _WalletPageState extends State<WalletPage>
                                     children: [
                                       // AKAFÖ card balance
                                       SubPageButton(
-                                        title: 'Mensa Guthaben',
+                                        title: l10n.walletMensaBalance,
                                         leadingIconPath: 'assets/img/icons/euro.svg',
                                         trailingIconPath: 'assets/img/icons/chevron-right.svg',
                                         onTap: () {
@@ -177,7 +180,7 @@ class _WalletPageState extends State<WalletPage>
                                       ),
                                       // FAQ
                                       SubPageButton(
-                                        title: 'Campus ABC',
+                                        title: l10n.walletCampusAbc,
                                         leadingIconPath: 'assets/img/icons/help-circle.svg',
                                         trailingIconPath: 'assets/img/icons/chevron-right.svg',
                                         onTap: () {
@@ -213,7 +216,7 @@ class _WalletPageState extends State<WalletPage>
                                         child: Padding(
                                           padding: const EdgeInsets.only(left: 16),
                                           child: Text(
-                                            'Dieser Bereich wird in zukünftigen Versionen stetig ergänzt und um nützliche Hilfen in die App zu integrieren.',
+                                            l10n.walletFutureFeaturesInfo,
                                             style: Provider.of<ThemesNotifier>(context)
                                                 .currentThemeData
                                                 .textTheme

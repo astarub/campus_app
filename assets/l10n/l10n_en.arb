@@ -46,5 +46,123 @@
   "settingsEmailNotifications": "Email notifications",
   "settingsEmailNotificationDetails": "Show sender and subject in notifications",
   "cancel": "Cancel",
-  "save": "Save"
+  "save": "Save",
+  "navFeed": "Feed",
+  "navEvents": "Events",
+  "navCoupons": "Coupons",
+  "navNavigation": "Navigation",
+  "navMensa": "Mensa",
+  "navWallet": "Wallet",
+  "navEmail": "Email",
+  "navMore": "More",
+  "onboardingDone": "Finish",
+  "onboardingLanguageTitle": "Select Language",
+  "onboardingAppLanguage": "App Language",
+  "onboardingPresentedByAsta": "Presented by your AStA",
+  "onboardingStudyCourseTitle": "Study Program",
+  "onboardingStudyCourseDescription": "Choose your current study program to see events and news tailored to you.",
+  "onboardingPrivacyTitle": "Privacy",
+  "onboardingEnablePushNotifications": "Enable push notifications",
+  "onboardingDecline": "No, I'd rather not.",
+  "onboardingAccept": "Yes, no problem",
+  "onboardingThemeTitle": "Theme",
+  "onboardingThemeDescription": "High contrast or subtle. Day or night.\nChoose your design.",
+  "onboardingThemeSystem": "System",
+  "onboardingThemeLight": "Light",
+  "onboardingThemeDark": "Dark",
+  "onboardingFeedbackTitle": "Feedback",
+  "onboardingFirebaseDescription": "To send you notifications about spontaneous events and dates around the university, we currently use Firebase, a service provided by Google.\nIf you prefer not to use this, we respect your choice.\nLater this year, we will introduce a Google-free alternative.",
+  "onboardingPrivacyText": "To receive push notifications from the Campus App, I agree that personal data (IP address, subscribed topics) will be transmitted to Google servers in the USA. I am aware that an adequate level of data protection is not guaranteed in the USA and that U.S. authorities may access this data without me being informed.\nFurther information can be found in our privacy policy.\nThis consent can be revoked at any time under \"Settings\".",
+  "onboardingFeedbackDescription": "Do you have an idea on how we can improve something?\nMissing a feature in the app? Just write to us!\n\nHelp shape your Campus App—whether through feedback, suggestions, or by actively contributing to development.\n\nYou can reach us through the following channels:",
+  "moreTitle": "Settings & More",
+  "moreBikeWorkshop": "Bike Workshop",
+  "moreSocialCounseling": "Social Counseling",
+  "moreDanceClub": "Dance Club",
+  "moreSectionUsefulLinks": "Useful Links",
+  "moreUniversitySports": "University Sports",
+  "moreAntiDiscrimination": "What to do about discrimination?",
+  "moreSectionHealthPartner": "Health Partner - Techniker Krankenkasse",
+  "moreHealthAdvisor": "Marc Rohde (University Advisor)",
+  "moreTkAppointmentService": "TK Appointment Service",
+  "moreSectionOther": "Other",
+  "morePrivacyPolicy": "Privacy Policy",
+  "moreImprint": "Imprint",
+  "moreUsedResources": "Used Resources",
+  "moreFeedback": "Feedback",
+  "navSettingsDescription": "Set the order of the tabs and mark which page should be shown first when the app starts.",
+  "navSettingsHint": "The dot marks the start page. Press and hold the handle on the right to change the order.",
+  "walletTicketUpdated": "Ticket updated!",
+  "walletTicketExpiredWarning": "Ticket may have expired!",
+  "walletReenterLogin": "Please re-enter your login credentials.",
+  "walletMensaBalance": "Mensa Balance",
+  "walletCampusAbc": "Campus ABC",
+  "walletFutureFeaturesInfo": "This section will be continuously expanded in future versions to integrate useful tools into the app.",
+  "walletTicketTitle": "Deutschlandsemesterticket",
+  "walletTicketBirthdate": "Date of birth: {date}",
+  "@walletTicketBirthdate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "walletTicketValidFrom": "From: {date}",
+  "@walletTicketValidFrom": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "walletTicketValidTill": "To: {date}",
+  "@walletTicketValidTill": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "walletTicketValidityRegion": "Validity area: {region}",
+  "@walletTicketValidityRegion": {
+    "placeholders": {
+      "region": { "type": "String" }
+    }
+  },
+  "walletTicketIssued": "Issued: {date}",
+  "@walletTicketIssued": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "walletAddSemesterTicket": "Add your semester ticket",
+  "walletLeitwarteTitle": "RUB Emergency Control Center",
+  "walletLeitwarteSubtitle": "Staffed 24/7 for any emergencies",
+  "mensaBalanceCardDetected": "Mensa card detected!",
+  "mensaBalanceReadError": "Error reading card!",
+  "mensaBalanceMultipleTags": "Multiple NFC tags found! Please try again.",
+  "mensaBalanceScanPrompt": "Scan your card.",
+  "mensaBalanceLabel": "Balance: ",
+  "mensaBalanceLastTransaction": "Last transaction: -{amount} €",
+  "@mensaBalanceLastTransaction": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "mensaBalanceScanTitle": "Scan card",
+  "mensaBalanceScanDescription": "Hold your student ID against your smartphone to scan it.",
+  "mensaBalanceNfcDisabledTitle": "NFC disabled",
+  "mensaBalanceNfcDisabledDescription": "NFC must be enabled to read your AKAFÖ balance.",
+  "mensaBalanceLastBalance": "Last balance: {amount} €",
+  "@mensaBalanceLastBalance": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "mensaBalanceLastScannedTransaction": "Last scanned transaction: -{amount} €",
+  "@mensaBalanceLastScannedTransaction": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "ticketLoginRubId": "RUB LoginID",
+  "ticketLoginRubPassword": "RUB Password",
+  "ticketLoginFillBothFields": "Please fill in both fields!",
+  "ticketLoginCheckInternet": "Please check your internet connection!",
+  "ticketLoginInvalidCredentials": "Incorrect LoginID and/or password!",
+  "ticketLoginLoadError": "Error loading the ticket!",
+  "ticketLoginDataPrivacyNote": "Your credentials are stored encrypted on your device and are only sent to the RUB when logging in."
 }
