@@ -63,352 +63,349 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enter_totp => 'يرجى إدخال رمز التحقق.';
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => 'الإعدادات';
 
   @override
-  String get settingsSectionTheming => 'Theming';
+  String get settingsSectionTheming => 'المظهر';
 
   @override
-  String get settingsSystemDarkmode => 'System Dark Mode';
+  String get settingsSystemDarkmode => 'الوضع الداكن للنظام';
 
   @override
-  String get settingsDarkmode => 'Dark Mode';
+  String get settingsDarkmode => 'الوضع الداكن';
 
   @override
-  String get settingsSectionGeneral => 'Personal Data';
+  String get settingsSectionGeneral => 'البيانات الشخصية';
 
   @override
-  String get settingsStudyCourse => 'Study Program';
+  String get settingsStudyCourse => 'التخصص الدراسي';
 
   @override
-  String get settingsChange => 'Change';
+  String get settingsChange => 'تغيير';
 
   @override
-  String get settingsSectionBehavior => 'Behavior';
+  String get settingsSectionBehavior => 'السلوك';
 
   @override
-  String get settingsLanguage => 'Language';
+  String get settingsLanguage => 'اللغة';
 
   @override
-  String get settingsLanguageDialogTitle => 'Select Language';
+  String get settingsLanguageDialogTitle => 'اختر اللغة';
 
   @override
-  String get settingsStartPageNavbar => 'Start Page & Navbar';
+  String get settingsStartPageNavbar => 'الصفحة الرئيسية وشريط التنقل';
 
   @override
-  String get settingsExternalBrowser => 'Use external browser for links';
+  String get settingsExternalBrowser => 'استخدام متصفح خارجي للروابط';
 
   @override
-  String get settingsSystemTextScaling => 'Use system font size';
+  String get settingsSystemTextScaling => 'استخدام حجم الخط الخاص بالنظام';
 
   @override
-  String get settingsFullscreenTicket =>
-      'Fullscreen QR code for semester ticket';
+  String get settingsFullscreenTicket => 'عرض رمز التذكرة الجامعية بملء الشاشة';
 
   @override
-  String get settingsSectionPrivacy => 'Privacy';
+  String get settingsSectionPrivacy => 'الخصوصية';
 
   @override
-  String get settingsGoogleServices => 'Google Services for notifications';
+  String get settingsGoogleServices => 'خدمات Google للإشعارات';
 
   @override
-  String get settingsSectionPushNotifications => 'Push Notifications';
+  String get settingsSectionPushNotifications => 'الإشعارات الفورية';
 
   @override
-  String get settingsSavedEventsNotifications =>
-      'Notifications for saved events';
+  String get settingsSavedEventsNotifications => 'إشعارات الفعاليات المحفوظة';
 
   @override
-  String get settingsSectionEmailClient => 'Email Client';
+  String get settingsSectionEmailClient => 'البريد الإلكتروني';
 
   @override
   String get settingsEmailSetupHint =>
-      'Set up the email client to change these settings.';
+      'قم بإعداد البريد الإلكتروني لتتمكن من تغيير هذه الإعدادات.';
 
   @override
-  String get settingsDisplayName => 'Display Name';
+  String get settingsDisplayName => 'اسم العرض';
 
   @override
-  String get settingsChangeDisplayName => 'Change display name';
+  String get settingsChangeDisplayName => 'تغيير اسم العرض';
 
   @override
-  String get settingsSaveFailed => 'Failed to save!';
+  String get settingsSaveFailed => 'فشل الحفظ!';
 
   @override
-  String get settingsEmailNotifications => 'Email notifications';
+  String get settingsEmailNotifications => 'إشعارات البريد الإلكتروني';
 
   @override
   String get settingsEmailNotificationDetails =>
-      'Show sender and subject in notifications';
+      'عرض المرسل والموضوع في الإشعارات';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'إلغاء';
 
   @override
-  String get save => 'Save';
+  String get save => 'حفظ';
 
   @override
-  String get navFeed => 'Feed';
+  String get navFeed => 'آخر الأخبار';
 
   @override
-  String get navEvents => 'Events';
+  String get navEvents => 'الفعاليات';
 
   @override
-  String get navCoupons => 'Coupons';
+  String get navCoupons => 'القسائم';
 
   @override
-  String get navNavigation => 'Navigation';
+  String get navNavigation => 'التنقل';
 
   @override
-  String get navMensa => 'Mensa';
+  String get navMensa => 'المطعم الجامعي';
 
   @override
-  String get navWallet => 'Wallet';
+  String get navWallet => 'المحفظة';
 
   @override
-  String get navEmail => 'Email';
+  String get navEmail => 'البريد الإلكتروني';
 
   @override
-  String get navMore => 'More';
+  String get navMore => 'المزيد';
 
   @override
-  String get onboardingDone => 'Finish';
+  String get onboardingDone => 'إنهاء';
 
   @override
-  String get onboardingLanguageTitle => 'Select Language';
+  String get onboardingLanguageTitle => 'اختر اللغة';
 
   @override
-  String get onboardingAppLanguage => 'App Language';
+  String get onboardingAppLanguage => 'لغة التطبيق';
 
   @override
-  String get onboardingPresentedByAsta => 'Presented by your AStA';
+  String get onboardingPresentedByAsta => 'بالتقديم من مجلس الطلبة AStA';
 
   @override
-  String get onboardingStudyCourseTitle => 'Study Program';
+  String get onboardingStudyCourseTitle => 'التخصص الدراسي';
 
   @override
   String get onboardingStudyCourseDescription =>
-      'Choose your current study program to see events and news tailored to you.';
+      'اختر تخصصك الدراسي الحالي لعرض الفعاليات والأخبار المناسبة لك.';
 
   @override
-  String get onboardingPrivacyTitle => 'Privacy';
+  String get onboardingPrivacyTitle => 'الخصوصية';
 
   @override
-  String get onboardingEnablePushNotifications => 'Enable push notifications';
+  String get onboardingEnablePushNotifications => 'تفعيل الإشعارات الفورية';
 
   @override
-  String get onboardingDecline => 'No, I\'d rather not.';
+  String get onboardingDecline => 'لا، شكرًا.';
 
   @override
-  String get onboardingAccept => 'Yes, no problem';
+  String get onboardingAccept => 'نعم، لا مشكلة';
 
   @override
-  String get onboardingThemeTitle => 'Theme';
+  String get onboardingThemeTitle => 'المظهر';
 
   @override
   String get onboardingThemeDescription =>
-      'High contrast or subtle. Day or night.\nChoose your design.';
+      'تباين عالٍ أو مظهر بسيط. نهار أم ليل.\nاختر تصميمك.';
 
   @override
-  String get onboardingThemeSystem => 'System';
+  String get onboardingThemeSystem => 'النظام';
 
   @override
-  String get onboardingThemeLight => 'Light';
+  String get onboardingThemeLight => 'فاتح';
 
   @override
-  String get onboardingThemeDark => 'Dark';
+  String get onboardingThemeDark => 'داكن';
 
   @override
-  String get onboardingFeedbackTitle => 'Feedback';
+  String get onboardingFeedbackTitle => 'الملاحظات';
 
   @override
   String get onboardingFirebaseDescription =>
-      'To send you notifications about spontaneous events and dates around the university, we currently use Firebase, a service provided by Google.\nIf you prefer not to use this, we respect your choice.\nLater this year, we will introduce a Google-free alternative.';
+      'نستخدم حاليًا Firebase، وهي خدمة من Google، لإرسال إشعارات حول الفعاليات والمواعيد المفاجئة في الجامعة.\nإذا لم ترغب في ذلك، فنحن نحترم اختيارك.\nسنقدم بديلًا لا يعتمد على Google في وقت لاحق من هذا العام.';
 
   @override
   String get onboardingPrivacyText =>
-      'To receive push notifications from the Campus App, I agree that personal data (IP address, subscribed topics) will be transmitted to Google servers in the USA. I am aware that an adequate level of data protection is not guaranteed in the USA and that U.S. authorities may access this data without me being informed.\nFurther information can be found in our privacy policy.\nThis consent can be revoked at any time under \"Settings\".';
+      'لتلقي الإشعارات الفورية من تطبيق Campus، أوافق على نقل البيانات الشخصية (عنوان IP والمواضيع المشترَك بها) إلى خوادم شركة Google في الولايات المتحدة الأمريكية. أعلم أن مستوى حماية البيانات هناك قد لا يكون مناسبًا، وأن السلطات الأمريكية قد تتمكن من الوصول إلى هذه البيانات دون إبلاغي بذلك.\nيمكن العثور على مزيد من المعلومات في سياسة الخصوصية.\nيمكن سحب هذه الموافقة في أي وقت من خلال «الإعدادات».';
 
   @override
   String get onboardingFeedbackDescription =>
-      'Do you have an idea on how we can improve something?\nMissing a feature in the app? Just write to us!\n\nHelp shape your Campus App—whether through feedback, suggestions, or by actively contributing to development.\n\nYou can reach us through the following channels:';
+      'هل لديك فكرة لتحسين التطبيق؟\nهل تفتقد ميزة معينة؟ تواصل معنا!\n\nساهم في تطوير تطبيق Campus من خلال الملاحظات أو الاقتراحات أو المشاركة الفعلية في التطوير.\n\nيمكنك التواصل معنا عبر القنوات التالية:';
 
   @override
-  String get moreTitle => 'Settings & More';
+  String get moreTitle => 'الإعدادات والمزيد';
 
   @override
-  String get moreBikeWorkshop => 'Bike Workshop';
+  String get moreBikeWorkshop => 'ورشة إصلاح الدراجات';
 
   @override
-  String get moreSocialCounseling => 'Social Counseling';
+  String get moreSocialCounseling => 'الاستشارات الاجتماعية';
 
   @override
-  String get moreDanceClub => 'Dance Club';
+  String get moreDanceClub => 'نادي الرقص';
 
   @override
-  String get moreSectionUsefulLinks => 'Useful Links';
+  String get moreSectionUsefulLinks => 'روابط مفيدة';
 
   @override
-  String get moreUniversitySports => 'University Sports';
+  String get moreUniversitySports => 'الرياضة الجامعية';
 
   @override
-  String get moreAntiDiscrimination => 'What to do about discrimination?';
+  String get moreAntiDiscrimination => 'ماذا تفعل في حالة التمييز؟';
 
   @override
-  String get moreSectionHealthPartner =>
-      'Health Partner - Techniker Krankenkasse';
+  String get moreSectionHealthPartner => 'شريك الصحة - Techniker Krankenkasse';
 
   @override
-  String get moreHealthAdvisor => 'Marc Rohde (University Advisor)';
+  String get moreHealthAdvisor => 'Marc Rohde (مستشار جامعي)';
 
   @override
-  String get moreTkAppointmentService => 'TK Appointment Service';
+  String get moreTkAppointmentService => 'خدمة مواعيد TK';
 
   @override
-  String get moreSectionOther => 'Other';
+  String get moreSectionOther => 'أخرى';
 
   @override
-  String get morePrivacyPolicy => 'Privacy Policy';
+  String get morePrivacyPolicy => 'سياسة الخصوصية';
 
   @override
-  String get moreImprint => 'Imprint';
+  String get moreImprint => 'بيانات النشر';
 
   @override
-  String get moreUsedResources => 'Used Resources';
+  String get moreUsedResources => 'المصادر المستخدمة';
 
   @override
-  String get moreFeedback => 'Feedback';
+  String get moreFeedback => 'ملاحظات';
 
   @override
   String get navSettingsDescription =>
-      'Set the order of the tabs and mark which page should be shown first when the app starts.';
+      'حدد ترتيب علامات التبويب واختر الصفحة التي تريد عرضها أولًا عند بدء التطبيق.';
 
   @override
   String get navSettingsHint =>
-      'The dot marks the start page. Press and hold the handle on the right to change the order.';
+      'تشير النقطة إلى الصفحة الرئيسية. اضغط مطولًا على المقبض الموجود على اليمين لتغيير الترتيب.';
 
   @override
-  String get walletTicketUpdated => 'Ticket updated!';
+  String get walletTicketUpdated => 'تم تحديث التذكرة!';
 
   @override
-  String get walletTicketExpiredWarning => 'Ticket may have expired!';
+  String get walletTicketExpiredWarning => 'قد تكون التذكرة منتهية الصلاحية!';
 
   @override
-  String get walletReenterLogin => 'Please re-enter your login credentials.';
+  String get walletReenterLogin => 'يرجى إدخال بيانات تسجيل الدخول مرة أخرى.';
 
   @override
-  String get walletMensaBalance => 'Mensa Balance';
+  String get walletMensaBalance => 'رصيد المطعم الجامعي';
 
   @override
   String get walletCampusAbc => 'Campus ABC';
 
   @override
   String get walletFutureFeaturesInfo =>
-      'This section will be continuously expanded in future versions to integrate useful tools into the app.';
+      'ستتم إضافة المزيد من الميزات إلى هذا القسم في الإصدارات القادمة لتوفير أدوات مفيدة داخل التطبيق.';
 
   @override
-  String get walletTicketTitle => 'Deutschlandsemesterticket';
+  String get walletTicketTitle => 'تذكرة الفصل الدراسي Deutschlandticket';
 
   @override
   String walletTicketBirthdate(String date) {
-    return 'Date of birth: $date';
+    return 'تاريخ الميلاد: $date';
   }
 
   @override
   String walletTicketValidFrom(String date) {
-    return 'From: $date';
+    return 'صالحة من: $date';
   }
 
   @override
   String walletTicketValidTill(String date) {
-    return 'To: $date';
+    return 'صالحة حتى: $date';
   }
 
   @override
   String walletTicketValidityRegion(String region) {
-    return 'Validity area: $region';
+    return 'منطقة الصلاحية: $region';
   }
 
   @override
   String walletTicketIssued(String date) {
-    return 'Issued: $date';
+    return 'تاريخ الإصدار: $date';
   }
 
   @override
-  String get walletAddSemesterTicket => 'Add your semester ticket';
+  String get walletAddSemesterTicket => 'أضف تذكرة الفصل الدراسي الخاصة بك';
 
   @override
-  String get walletLeitwarteTitle => 'RUB Emergency Control Center';
+  String get walletLeitwarteTitle => 'مركز الطوارئ في RUB';
 
   @override
-  String get walletLeitwarteSubtitle => 'Staffed 24/7 for any emergencies';
+  String get walletLeitwarteSubtitle =>
+      'يعمل على مدار الساعة طوال أيام الأسبوع لحالات الطوارئ';
 
   @override
-  String get mensaBalanceCardDetected => 'Mensa card detected!';
+  String get mensaBalanceCardDetected => 'تم اكتشاف بطاقة المطعم الجامعي!';
 
   @override
-  String get mensaBalanceReadError => 'Error reading card!';
+  String get mensaBalanceReadError => 'حدث خطأ أثناء قراءة البطاقة!';
 
   @override
   String get mensaBalanceMultipleTags =>
-      'Multiple NFC tags found! Please try again.';
+      'تم العثور على عدة علامات NFC! حاول مرة أخرى.';
 
   @override
-  String get mensaBalanceScanPrompt => 'Scan your card.';
+  String get mensaBalanceScanPrompt => 'امسح بطاقتك.';
 
   @override
-  String get mensaBalanceLabel => 'Balance: ';
+  String get mensaBalanceLabel => 'الرصيد: ';
 
   @override
   String mensaBalanceLastTransaction(String amount) {
-    return 'Last transaction: -$amount €';
+    return 'آخر عملية خصم: -$amount €';
   }
 
   @override
-  String get mensaBalanceScanTitle => 'Scan card';
+  String get mensaBalanceScanTitle => 'مسح البطاقة';
 
   @override
   String get mensaBalanceScanDescription =>
-      'Hold your student ID against your smartphone to scan it.';
+      'قرّب بطاقتك الجامعية من هاتفك لمسحها.';
 
   @override
-  String get mensaBalanceNfcDisabledTitle => 'NFC disabled';
+  String get mensaBalanceNfcDisabledTitle => 'تقنية NFC غير مفعّلة';
 
   @override
   String get mensaBalanceNfcDisabledDescription =>
-      'NFC must be enabled to read your AKAFÖ balance.';
+      'يجب تفعيل NFC لقراءة رصيد AKAFÖ الخاص بك.';
 
   @override
   String mensaBalanceLastBalance(String amount) {
-    return 'Last balance: $amount €';
+    return 'آخر رصيد: $amount €';
   }
 
   @override
   String mensaBalanceLastScannedTransaction(String amount) {
-    return 'Last scanned transaction: -$amount €';
+    return 'آخر عملية خصم ممسوحة: -$amount €';
   }
 
   @override
-  String get ticketLoginRubId => 'RUB LoginID';
+  String get ticketLoginRubId => 'معرّف تسجيل الدخول RUB';
 
   @override
-  String get ticketLoginRubPassword => 'RUB Password';
+  String get ticketLoginRubPassword => 'كلمة مرور RUB';
 
   @override
-  String get ticketLoginFillBothFields => 'Please fill in both fields!';
+  String get ticketLoginFillBothFields => 'يرجى ملء كلا الحقلين!';
 
   @override
-  String get ticketLoginCheckInternet =>
-      'Please check your internet connection!';
+  String get ticketLoginCheckInternet => 'يرجى التحقق من اتصالك بالإنترنت!';
 
   @override
   String get ticketLoginInvalidCredentials =>
-      'Incorrect LoginID and/or password!';
+      'معرّف تسجيل الدخول أو كلمة المرور غير صحيحة!';
 
   @override
-  String get ticketLoginLoadError => 'Error loading the ticket!';
+  String get ticketLoginLoadError => 'حدث خطأ أثناء تحميل التذكرة!';
 
   @override
   String get ticketLoginDataPrivacyNote =>
-      'Your credentials are stored encrypted on your device and are only sent to the RUB when logging in.';
+      'يتم تخزين بيانات تسجيل الدخول الخاصة بك بشكل مشفر على جهازك، ولا يتم إرسالها إلى RUB إلا عند تسجيل الدخول.';
 }

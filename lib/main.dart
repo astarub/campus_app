@@ -351,14 +351,20 @@ class CampusAppState extends State<CampusApp> with WidgetsBindingObserver {
       theme: Provider.of<ThemesNotifier>(context, listen: false).currentThemeData,
       darkTheme: Provider.of<ThemesNotifier>(context, listen: false).darkThemeData,
       themeMode: Provider.of<ThemesNotifier>(context, listen: false).currentThemeMode,
-      builder: currentSettings.useSystemTextScaling
-          ? null
-          : (context, child) {
-              return MediaQuery(
-                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-                child: child!,
-              );
-            },
+      builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+        return MediaQuery(
+          data: currentSettings.useSystemTextScaling
+              ? mediaQuery
+              : mediaQuery.copyWith(
+                  textScaler: TextScaler.noScaling,
+                ),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: child!,
+          ),
+        );
+      },
       onGenerateRoute: (settings) {
         if (settings.name == '/') {
           return PageTransition(
