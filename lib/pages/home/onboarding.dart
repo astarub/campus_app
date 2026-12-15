@@ -413,6 +413,7 @@ class OnboardingPageState extends State<OnboardingPage> {
                           ),
                         ),
                         AnimatedOnboardingEntry(
+                          //a
                           offsetDuration: const Duration(milliseconds: 500),
                           interval: const Interval(0.08, 1, curve: Curves.easeOutCubic),
                           child: Padding(
