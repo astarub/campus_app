@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'package:campus_app/core/themes.dart';
 import 'package:campus_app/pages/mensa/widgets/meal_info_button.dart';
+import 'package:campus_app/l10n/l10n.dart';
 
 /// This widget shows a title and the corresponding meals that
 /// are related to this category (e.g. "Komponentenessen")
@@ -21,6 +22,15 @@ class MealCategory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final String displayCategory;
+    if (categoryName == 'Kein Speiseplan verfügbar.') {
+      displayCategory = l10n.mensaNoMenuAvailable;
+    } else if (categoryName.startsWith('Speiseplan vom ')) {
+      displayCategory = l10n.mensaMenuFrom(categoryName.replaceFirst('Speiseplan vom ', ''));
+    } else {
+      displayCategory = categoryName;
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       child: Column(
@@ -30,7 +40,7 @@ class MealCategory extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Text(
-              categoryName,
+              displayCategory,
               style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
             ),
           ),
@@ -61,6 +71,8 @@ class MealItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final displayPrice = price == 'pauschal' ? l10n.mensaFlatPrice : price;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
@@ -95,7 +107,7 @@ class MealItem extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  price,
+                  displayPrice,
                   style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium!.copyWith(
                         fontSize: 11,
                       ),

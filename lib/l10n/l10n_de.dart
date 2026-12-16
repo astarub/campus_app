@@ -412,4 +412,205 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ticketLoginDataPrivacyNote =>
       'Deine Daten werden verschlüsselt auf deinem Gerät gespeichert und nur bei der Anmeldung an die RUB gesendet.';
+
+  @override
+  String get mensaPreferences => 'Präferenzen';
+
+  @override
+  String get mensaAllergens => 'Allergene';
+
+  @override
+  String get weekdayMon => 'Mo';
+
+  @override
+  String get weekdayTue => 'Di';
+
+  @override
+  String get weekdayWed => 'Mi';
+
+  @override
+  String get weekdayThu => 'Do';
+
+  @override
+  String get weekdayFri => 'Fr';
+
+  @override
+  String get mensaOpeningHoursClosed => 'Öffnungszeiten: Geschlossen';
+
+  @override
+  String mensaOpeningHoursRange(String open, String close) {
+    return 'Öffnungszeiten: $open - $close Uhr';
+  }
+
+  @override
+  String mensaOpenRange(String open, String close) {
+    return 'Geöffnet: $open - $close Uhr';
+  }
+
+  @override
+  String mensaRemainingTime(String time) {
+    return 'Verbleibende Zeit: $time';
+  }
+
+  @override
+  String mensaMenuFrom(String date) {
+    return 'Speiseplan vom $date';
+  }
+
+  @override
+  String get mensaFlatPrice => 'pauschal';
+
+  @override
+  String get mensaNoMenuAvailable => 'Kein Speiseplan verfügbar.';
+
+  @override
+  String get mensaPreferencesOnly => 'Ausschließlich';
+
+  @override
+  String get mensaAvoid => 'Vermeiden von';
+
+  @override
+  String get mensaPrefVegetarian => 'Vegetarisch';
+
+  @override
+  String get mensaPrefVegan => 'Vegan';
+
+  @override
+  String get mensaPrefHalal => 'Halal';
+
+  @override
+  String get mensaPrefAlcohol => 'Alkohol';
+
+  @override
+  String get mensaPrefFish => 'Fisch';
+
+  @override
+  String get mensaPrefPoultry => 'Geflügel';
+
+  @override
+  String get mensaPrefLamb => 'Lamm';
+
+  @override
+  String get mensaPrefBeef => 'Rind';
+
+  @override
+  String get mensaPrefPork => 'Schwein';
+
+  @override
+  String get mensaPrefVenison => 'Wild';
+
+  @override
+  String get allergenGluten => 'Gluten';
+
+  @override
+  String get allergenWheat => 'Weizen';
+
+  @override
+  String get allergenRye => 'Roggen';
+
+  @override
+  String get allergenBarley => 'Gerste';
+
+  @override
+  String get allergenOats => 'Hafer';
+
+  @override
+  String get allergenSpelt => 'Dinkel';
+
+  @override
+  String get allergenKamut => 'Kamut';
+
+  @override
+  String get allergenCrustaceans => 'Krebstiere';
+
+  @override
+  String get allergenEggs => 'Eier';
+
+  @override
+  String get allergenFish => 'Fisch';
+
+  @override
+  String get allergenPeanuts => 'Erdnüsse';
+
+  @override
+  String get allergenSoybeans => 'Sojabohnen';
+
+  @override
+  String get allergenMilk => 'Milch';
+
+  @override
+  String get allergenTreeNuts => 'Schalenfrüchte';
+
+  @override
+  String get allergenAlmond => 'Mandel';
+
+  @override
+  String get allergenHazelnut => 'Haselnuss';
+
+  @override
+  String get allergenWalnut => 'Walnuss';
+
+  @override
+  String get allergenCashew => 'Cashewnuss';
+
+  @override
+  String get allergenPecan => 'Pekannuss';
+
+  @override
+  String get allergenBrazilNut => 'Paranuss';
+
+  @override
+  String get allergenPistachio => 'Pistazie';
+
+  @override
+  String get allergenMacadamia => 'Macadamia/Queenslandnuss';
+
+  @override
+  String get allergenCelery => 'Sellerie';
+
+  @override
+  String get allergenMustard => 'Senf';
+
+  @override
+  String get allergenSesame => 'Sesamsamen';
+
+  @override
+  String get allergenSulfurDioxide => 'Schwefeldioxid';
+
+  @override
+  String get allergenLupins => 'Lupinen';
+
+  @override
+  String get allergenMollusks => 'Weichtiere';
+
+  @override
+  String get mensaTranslateToggleOff => 'Speisepläne übersetzen (lokal)';
+
+  @override
+  String get mensaTranslateToggleOn => 'Speisepläne automatisch übersetzt';
+
+  @override
+  String get mensaTranslateShowOriginalHint =>
+      'Ausschalten für deutsche Originalnamen';
+
+  @override
+  String get mensaTranslateDownloading =>
+      'Sprachmodell wird heruntergeladen...';
+
+  @override
+  String get mensaTranslateInProgress => 'Speisepläne werden übersetzt...';
+
+  @override
+  String get mensaTranslateDialogTitle => 'Übersetzungsmodell herunterladen?';
+
+  @override
+  String get mensaTranslateDialogBody =>
+      'Die Speisepläne werden auf Deutsch bereitgestellt. Um sie in deine gewählte Sprache zu übersetzen, kann die App einmalig ein Offline-Sprachmodell von Google ML Kit herunterladen (ca. 30–60 MB).\n\nDie Modelldateien werden von Google-Servern geladen. Danach laufen alle Übersetzungen vollständig lokal auf deinem Gerät – es werden keine Daten an Google gesendet.';
+
+  @override
+  String get mensaTranslateDialogConfirm => 'Zustimmen & Laden';
+
+  @override
+  String get mensaTranslateDownloadFailed =>
+      'Download fehlgeschlagen. Bitte überprüfe deine Internetverbindung.';
 }

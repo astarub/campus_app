@@ -5,6 +5,7 @@ import 'package:campus_app/core/themes.dart';
 import 'package:campus_app/utils/widgets/popup_sheet.dart';
 import 'package:campus_app/utils/widgets/campus_selection.dart';
 import 'package:snapping_sheet_2/snapping_sheet.dart' show SnappingSheet;
+import 'package:campus_app/l10n/l10n.dart';
 
 /// This widget displays the preference options that are available for the mensa
 /// page and is used in the [SnappingSheet] widget.
@@ -46,8 +47,9 @@ class _PreferencesPopupState extends State<PreferencesPopup> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return PopupSheet(
-      title: 'Präferenzen',
+      title: l10n.mensaPreferences,
       onClose: () {
         widget.onClose(_selectedPreferences);
         Navigator.pop(context);
@@ -63,13 +65,13 @@ class _PreferencesPopupState extends State<PreferencesPopup> {
             Padding(
               padding: const EdgeInsets.only(top: 20, bottom: 10),
               child: Text(
-                'Ausschließlich',
+                l10n.mensaPreferencesOnly,
                 textAlign: TextAlign.left,
                 style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
               ),
             ),
             SelectionItemRow(
-              selectionItemTitles: const ['Vegetarisch', 'Vegan', 'Halal'],
+              selectionItemTitles: [l10n.mensaPrefVegetarian, l10n.mensaPrefVegan, l10n.mensaPrefHalal],
               selectionItemShortcut: const ['V', 'VG', 'H'],
               selections: [
                 _selectedPreferences.contains('V'),
@@ -82,13 +84,13 @@ class _PreferencesPopupState extends State<PreferencesPopup> {
             Padding(
               padding: const EdgeInsets.only(top: 30, bottom: 10),
               child: Text(
-                'Vermeiden von',
+                l10n.mensaAvoid,
                 textAlign: TextAlign.left,
                 style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
               ),
             ),
             SelectionItemRow(
-              selectionItemTitles: const ['Alkohol', 'Fisch', 'Geflügel'],
+              selectionItemTitles: [l10n.mensaPrefAlcohol, l10n.mensaPrefFish, l10n.mensaPrefPoultry],
               selectionItemShortcut: const ['A', 'F', 'G'],
               selections: [
                 _selectedPreferences.contains('A'),
@@ -98,7 +100,7 @@ class _PreferencesPopupState extends State<PreferencesPopup> {
               onSelected: selectItem,
             ),
             SelectionItemRow(
-              selectionItemTitles: const ['Lamm', 'Rind', 'Schwein'],
+              selectionItemTitles: [l10n.mensaPrefLamb, l10n.mensaPrefBeef, l10n.mensaPrefPork],
               selectionItemShortcut: const ['L', 'R', 'S'],
               selections: [
                 _selectedPreferences.contains('L'),
@@ -108,7 +110,7 @@ class _PreferencesPopupState extends State<PreferencesPopup> {
               onSelected: selectItem,
             ),
             SelectionItemRow(
-              selectionItemTitles: const ['Wild'],
+              selectionItemTitles: [l10n.mensaPrefVenison],
               selectionItemShortcut: const ['W'],
               selections: [_selectedPreferences.contains('W')],
               onSelected: selectItem,

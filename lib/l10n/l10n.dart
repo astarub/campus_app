@@ -831,6 +831,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your credentials are stored encrypted on your device and are only sent to the RUB when logging in.'**
   String get ticketLoginDataPrivacyNote;
+
+  /// No description provided for @mensaPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get mensaPreferences;
+
+  /// No description provided for @mensaAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get mensaAllergens;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayFri;
+
+  /// No description provided for @mensaOpeningHoursClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours: Closed'**
+  String get mensaOpeningHoursClosed;
+
+  /// No description provided for @mensaOpeningHoursRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours: {open} - {close}'**
+  String mensaOpeningHoursRange(String open, String close);
+
+  /// No description provided for @mensaOpenRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Open: {open} - {close}'**
+  String mensaOpenRange(String open, String close);
+
+  /// No description provided for @mensaRemainingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time remaining: {time}'**
+  String mensaRemainingTime(String time);
+
+  /// No description provided for @mensaMenuFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu for {date}'**
+  String mensaMenuFrom(String date);
+
+  /// No description provided for @mensaFlatPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'flat rate'**
+  String get mensaFlatPrice;
+
+  /// No description provided for @mensaNoMenuAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu available.'**
+  String get mensaNoMenuAvailable;
+
+  /// No description provided for @mensaPreferencesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only'**
+  String get mensaPreferencesOnly;
+
+  /// No description provided for @mensaAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid'**
+  String get mensaAvoid;
+
+  /// No description provided for @mensaPrefVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get mensaPrefVegetarian;
+
+  /// No description provided for @mensaPrefVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get mensaPrefVegan;
+
+  /// No description provided for @mensaPrefHalal.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal'**
+  String get mensaPrefHalal;
+
+  /// No description provided for @mensaPrefAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get mensaPrefAlcohol;
+
+  /// No description provided for @mensaPrefFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get mensaPrefFish;
+
+  /// No description provided for @mensaPrefPoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'Poultry'**
+  String get mensaPrefPoultry;
+
+  /// No description provided for @mensaPrefLamb.
+  ///
+  /// In en, this message translates to:
+  /// **'Lamb'**
+  String get mensaPrefLamb;
+
+  /// No description provided for @mensaPrefBeef.
+  ///
+  /// In en, this message translates to:
+  /// **'Beef'**
+  String get mensaPrefBeef;
+
+  /// No description provided for @mensaPrefPork.
+  ///
+  /// In en, this message translates to:
+  /// **'Pork'**
+  String get mensaPrefPork;
+
+  /// No description provided for @mensaPrefVenison.
+  ///
+  /// In en, this message translates to:
+  /// **'Venison'**
+  String get mensaPrefVenison;
+
+  /// No description provided for @allergenGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten'**
+  String get allergenGluten;
+
+  /// No description provided for @allergenWheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get allergenWheat;
+
+  /// No description provided for @allergenRye.
+  ///
+  /// In en, this message translates to:
+  /// **'Rye'**
+  String get allergenRye;
+
+  /// No description provided for @allergenBarley.
+  ///
+  /// In en, this message translates to:
+  /// **'Barley'**
+  String get allergenBarley;
+
+  /// No description provided for @allergenOats.
+  ///
+  /// In en, this message translates to:
+  /// **'Oats'**
+  String get allergenOats;
+
+  /// No description provided for @allergenSpelt.
+  ///
+  /// In en, this message translates to:
+  /// **'Spelt'**
+  String get allergenSpelt;
+
+  /// No description provided for @allergenKamut.
+  ///
+  /// In en, this message translates to:
+  /// **'Kamut'**
+  String get allergenKamut;
+
+  /// No description provided for @allergenCrustaceans.
+  ///
+  /// In en, this message translates to:
+  /// **'Crustaceans'**
+  String get allergenCrustaceans;
+
+  /// No description provided for @allergenEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get allergenEggs;
+
+  /// No description provided for @allergenFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get allergenFish;
+
+  /// No description provided for @allergenPeanuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Peanuts'**
+  String get allergenPeanuts;
+
+  /// No description provided for @allergenSoybeans.
+  ///
+  /// In en, this message translates to:
+  /// **'Soybeans'**
+  String get allergenSoybeans;
+
+  /// No description provided for @allergenMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get allergenMilk;
+
+  /// No description provided for @allergenTreeNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree nuts'**
+  String get allergenTreeNuts;
+
+  /// No description provided for @allergenAlmond.
+  ///
+  /// In en, this message translates to:
+  /// **'Almond'**
+  String get allergenAlmond;
+
+  /// No description provided for @allergenHazelnut.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazelnut'**
+  String get allergenHazelnut;
+
+  /// No description provided for @allergenWalnut.
+  ///
+  /// In en, this message translates to:
+  /// **'Walnut'**
+  String get allergenWalnut;
+
+  /// No description provided for @allergenCashew.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashew'**
+  String get allergenCashew;
+
+  /// No description provided for @allergenPecan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pecan'**
+  String get allergenPecan;
+
+  /// No description provided for @allergenBrazilNut.
+  ///
+  /// In en, this message translates to:
+  /// **'Brazil nut'**
+  String get allergenBrazilNut;
+
+  /// No description provided for @allergenPistachio.
+  ///
+  /// In en, this message translates to:
+  /// **'Pistachio'**
+  String get allergenPistachio;
+
+  /// No description provided for @allergenMacadamia.
+  ///
+  /// In en, this message translates to:
+  /// **'Macadamia / Queensland nut'**
+  String get allergenMacadamia;
+
+  /// No description provided for @allergenCelery.
+  ///
+  /// In en, this message translates to:
+  /// **'Celery'**
+  String get allergenCelery;
+
+  /// No description provided for @allergenMustard.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustard'**
+  String get allergenMustard;
+
+  /// No description provided for @allergenSesame.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame seeds'**
+  String get allergenSesame;
+
+  /// No description provided for @allergenSulfurDioxide.
+  ///
+  /// In en, this message translates to:
+  /// **'Sulfur dioxide'**
+  String get allergenSulfurDioxide;
+
+  /// No description provided for @allergenLupins.
+  ///
+  /// In en, this message translates to:
+  /// **'Lupins'**
+  String get allergenLupins;
+
+  /// No description provided for @allergenMollusks.
+  ///
+  /// In en, this message translates to:
+  /// **'Mollusks'**
+  String get allergenMollusks;
+
+  /// No description provided for @mensaTranslateToggleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate menus (on-device)'**
+  String get mensaTranslateToggleOff;
+
+  /// No description provided for @mensaTranslateToggleOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Menus auto-translated'**
+  String get mensaTranslateToggleOn;
+
+  /// No description provided for @mensaTranslateShowOriginalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to see original German names'**
+  String get mensaTranslateShowOriginalHint;
+
+  /// No description provided for @mensaTranslateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading language model...'**
+  String get mensaTranslateDownloading;
+
+  /// No description provided for @mensaTranslateInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating menus...'**
+  String get mensaTranslateInProgress;
+
+  /// No description provided for @mensaTranslateDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Translation Model?'**
+  String get mensaTranslateDialogTitle;
+
+  /// No description provided for @mensaTranslateDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cafeteria menus are provided in German. To translate them into your selected language, the app can download an offline Google ML Kit language model once (approx. 30–60 MB).\n\nThe model files are downloaded from Google servers. Afterwards, all translations run completely locally on your device—no data is sent to Google.'**
+  String get mensaTranslateDialogBody;
+
+  /// No description provided for @mensaTranslateDialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree & Download'**
+  String get mensaTranslateDialogConfirm;
+
+  /// No description provided for @mensaTranslateDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Please check your internet connection.'**
+  String get mensaTranslateDownloadFailed;
 }
 
 class _AppLocalizationsDelegate

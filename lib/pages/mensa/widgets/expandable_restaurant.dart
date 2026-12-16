@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:campus_app/core/themes.dart';
 import 'package:campus_app/utils/widgets/animated_expandable.dart';
 import 'package:campus_app/pages/mensa/widgets/meal_category.dart';
+import 'package:campus_app/l10n/l10n.dart';
 
 enum RestaurantStatus { open, closed, unknown }
 
@@ -229,6 +230,7 @@ class _ExpandableRestaurantState extends State<ExpandableRestaurant> with Widget
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       margin: const EdgeInsets.only(bottom: 30),
       decoration: BoxDecoration(
@@ -344,14 +346,20 @@ class _ExpandableRestaurantState extends State<ExpandableRestaurant> with Widget
                         Text(
                           status == RestaurantStatus.closed
                               ? (openingHours.isEmpty
-                                  ? 'Öffnungszeiten: Geschlossen'
-                                  : 'Öffnungszeiten: ${openingHours.split("-")[0]} - ${openingHours.split("-")[1]} Uhr')
-                              : 'Geöffnet: ${openingHours.split("-")[0]} - ${openingHours.split("-")[1]} Uhr',
+                                  ? l10n.mensaOpeningHoursClosed
+                                  : l10n.mensaOpeningHoursRange(
+                                      openingHours.split('-')[0],
+                                      openingHours.split('-')[1],
+                                    ))
+                              : l10n.mensaOpenRange(
+                                  openingHours.split('-')[0],
+                                  openingHours.split('-')[1],
+                                ),
                           style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                         ),
                         if (status == RestaurantStatus.open && DateUtils.isSameDay(date, DateTime.now())) ...[
                           Text(
-                            'Verbleibende Zeit: $remainingTime',
+                            l10n.mensaRemainingTime(remainingTime),
                             style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.bodyMedium,
                           ),
                         ],

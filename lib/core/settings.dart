@@ -77,6 +77,7 @@ class Settings {
   final String startPageId;
   final List<String> navbarPageOrder;
   final String languageCode;
+  final bool translateMensaMenus;
 
   Settings({
     this.useSystemDarkmode = true,
@@ -111,6 +112,7 @@ class Settings {
       'more',
     ],
     this.languageCode = 'de',
+    this.translateMensaMenus = false,
   });
 
   Settings copyWith({
@@ -139,6 +141,7 @@ class Settings {
     String? startPageId,
     List<String>? navbarPageOrder,
     String? languageCode,
+    bool? translateMensaMenus,
   }) =>
       Settings(
         useSystemDarkmode: useSystemDarkmode ?? this.useSystemDarkmode,
@@ -166,6 +169,7 @@ class Settings {
         startPageId: startPageId ?? this.startPageId,
         navbarPageOrder: navbarPageOrder ?? this.navbarPageOrder,
         languageCode: languageCode ?? this.languageCode,
+        translateMensaMenus: translateMensaMenus ?? this.translateMensaMenus,
       );
 
   factory Settings.fromJson(Map<String, dynamic> json) {
@@ -222,6 +226,7 @@ class Settings {
           ? List<String>.from(json['navbarPageOrder'])
           : const ['feed', 'events', 'mensa', 'navigation', 'wallet', 'more'],
       languageCode: json['languageCode'] ?? 'de',
+      translateMensaMenus: json['translateMensaMenus'] ?? false,
     );
   }
 
@@ -256,6 +261,7 @@ class Settings {
       'startPageId': startPageId,
       'navbarPageOrder': navbarPageOrder,
       'languageCode': languageCode,
+      'translateMensaMenus': translateMensaMenus,
     };
   }
 }

@@ -408,4 +408,204 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ticketLoginDataPrivacyNote =>
       'يتم تخزين بيانات تسجيل الدخول الخاصة بك بشكل مشفر على جهازك، ولا يتم إرسالها إلى RUB إلا عند تسجيل الدخول.';
+
+  @override
+  String get mensaPreferences => 'Preferences';
+
+  @override
+  String get mensaAllergens => 'Allergens';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get mensaOpeningHoursClosed => 'Opening hours: Closed';
+
+  @override
+  String mensaOpeningHoursRange(String open, String close) {
+    return 'Opening hours: $open - $close';
+  }
+
+  @override
+  String mensaOpenRange(String open, String close) {
+    return 'Open: $open - $close';
+  }
+
+  @override
+  String mensaRemainingTime(String time) {
+    return 'Time remaining: $time';
+  }
+
+  @override
+  String mensaMenuFrom(String date) {
+    return 'Menu for $date';
+  }
+
+  @override
+  String get mensaFlatPrice => 'flat rate';
+
+  @override
+  String get mensaNoMenuAvailable => 'No menu available.';
+
+  @override
+  String get mensaPreferencesOnly => 'Only';
+
+  @override
+  String get mensaAvoid => 'Avoid';
+
+  @override
+  String get mensaPrefVegetarian => 'Vegetarian';
+
+  @override
+  String get mensaPrefVegan => 'Vegan';
+
+  @override
+  String get mensaPrefHalal => 'Halal';
+
+  @override
+  String get mensaPrefAlcohol => 'Alcohol';
+
+  @override
+  String get mensaPrefFish => 'Fish';
+
+  @override
+  String get mensaPrefPoultry => 'Poultry';
+
+  @override
+  String get mensaPrefLamb => 'Lamb';
+
+  @override
+  String get mensaPrefBeef => 'Beef';
+
+  @override
+  String get mensaPrefPork => 'Pork';
+
+  @override
+  String get mensaPrefVenison => 'Venison';
+
+  @override
+  String get allergenGluten => 'Gluten';
+
+  @override
+  String get allergenWheat => 'Wheat';
+
+  @override
+  String get allergenRye => 'Rye';
+
+  @override
+  String get allergenBarley => 'Barley';
+
+  @override
+  String get allergenOats => 'Oats';
+
+  @override
+  String get allergenSpelt => 'Spelt';
+
+  @override
+  String get allergenKamut => 'Kamut';
+
+  @override
+  String get allergenCrustaceans => 'Crustaceans';
+
+  @override
+  String get allergenEggs => 'Eggs';
+
+  @override
+  String get allergenFish => 'Fish';
+
+  @override
+  String get allergenPeanuts => 'Peanuts';
+
+  @override
+  String get allergenSoybeans => 'Soybeans';
+
+  @override
+  String get allergenMilk => 'Milk';
+
+  @override
+  String get allergenTreeNuts => 'Tree nuts';
+
+  @override
+  String get allergenAlmond => 'Almond';
+
+  @override
+  String get allergenHazelnut => 'Hazelnut';
+
+  @override
+  String get allergenWalnut => 'Walnut';
+
+  @override
+  String get allergenCashew => 'Cashew';
+
+  @override
+  String get allergenPecan => 'Pecan';
+
+  @override
+  String get allergenBrazilNut => 'Brazil nut';
+
+  @override
+  String get allergenPistachio => 'Pistachio';
+
+  @override
+  String get allergenMacadamia => 'Macadamia / Queensland nut';
+
+  @override
+  String get allergenCelery => 'Celery';
+
+  @override
+  String get allergenMustard => 'Mustard';
+
+  @override
+  String get allergenSesame => 'Sesame seeds';
+
+  @override
+  String get allergenSulfurDioxide => 'Sulfur dioxide';
+
+  @override
+  String get allergenLupins => 'Lupins';
+
+  @override
+  String get allergenMollusks => 'Mollusks';
+
+  @override
+  String get mensaTranslateToggleOff => 'Translate menus (on-device)';
+
+  @override
+  String get mensaTranslateToggleOn => 'Menus auto-translated';
+
+  @override
+  String get mensaTranslateShowOriginalHint =>
+      'Turn off to see original German names';
+
+  @override
+  String get mensaTranslateDownloading => 'Downloading language model...';
+
+  @override
+  String get mensaTranslateInProgress => 'Translating menus...';
+
+  @override
+  String get mensaTranslateDialogTitle => 'Download Translation Model?';
+
+  @override
+  String get mensaTranslateDialogBody =>
+      'The cafeteria menus are provided in German. To translate them into your selected language, the app can download an offline Google ML Kit language model once (approx. 30–60 MB).\n\nThe model files are downloaded from Google servers. Afterwards, all translations run completely locally on your device—no data is sent to Google.';
+
+  @override
+  String get mensaTranslateDialogConfirm => 'Agree & Download';
+
+  @override
+  String get mensaTranslateDownloadFailed =>
+      'Download failed. Please check your internet connection.';
 }

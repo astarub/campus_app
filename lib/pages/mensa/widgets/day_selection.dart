@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import 'package:campus_app/core/themes.dart';
+import 'package:campus_app/l10n/l10n.dart';
 
 /// This widget displays 5 buttons in order to pick between the weekdays.
 class MensaDaySelection extends StatefulWidget {
@@ -165,6 +166,7 @@ class _MensaDaySelectionState extends State<MensaDaySelection> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -176,31 +178,31 @@ class _MensaDaySelectionState extends State<MensaDaySelection> {
             shrinkWrap: true,
             children: [
               MensaDaySelectionItem(
-                day: 'Mo',
+                day: l10n.weekdayMon,
                 date: weekDates[0],
                 onTap: () => selectDay(0),
                 isActive: selectedDay == 0,
               ),
               MensaDaySelectionItem(
-                day: 'Di',
+                day: l10n.weekdayTue,
                 date: weekDates[1],
                 onTap: () => selectDay(1),
                 isActive: selectedDay == 1,
               ),
               MensaDaySelectionItem(
-                day: 'Mi',
+                day: l10n.weekdayWed,
                 date: weekDates[2],
                 onTap: () => selectDay(2),
                 isActive: selectedDay == 2,
               ),
               MensaDaySelectionItem(
-                day: 'Do',
+                day: l10n.weekdayThu,
                 date: weekDates[3],
                 onTap: () => selectDay(3),
                 isActive: selectedDay == 3,
               ),
               MensaDaySelectionItem(
-                day: 'Fr',
+                day: l10n.weekdayFri,
                 date: weekDates[4],
                 onTap: () => selectDay(4),
                 isActive: selectedDay == 4,

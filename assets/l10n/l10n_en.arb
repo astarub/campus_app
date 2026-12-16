@@ -164,5 +164,90 @@
   "ticketLoginCheckInternet": "Please check your internet connection!",
   "ticketLoginInvalidCredentials": "Incorrect LoginID and/or password!",
   "ticketLoginLoadError": "Error loading the ticket!",
-  "ticketLoginDataPrivacyNote": "Your credentials are stored encrypted on your device and are only sent to the RUB when logging in."
+  "ticketLoginDataPrivacyNote": "Your credentials are stored encrypted on your device and are only sent to the RUB when logging in.",
+  "mensaPreferences": "Preferences",
+  "mensaAllergens": "Allergens",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "mensaOpeningHoursClosed": "Opening hours: Closed",
+  "mensaOpeningHoursRange": "Opening hours: {open} - {close}",
+  "@mensaOpeningHoursRange": {
+    "placeholders": {
+      "open": { "type": "String" },
+      "close": { "type": "String" }
+    }
+  },
+  "mensaOpenRange": "Open: {open} - {close}",
+  "@mensaOpenRange": {
+    "placeholders": {
+      "open": { "type": "String" },
+      "close": { "type": "String" }
+    }
+  },
+  "mensaRemainingTime": "Time remaining: {time}",
+  "@mensaRemainingTime": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "mensaMenuFrom": "Menu for {date}",
+  "@mensaMenuFrom": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "mensaFlatPrice": "flat rate",
+  "mensaNoMenuAvailable": "No menu available.",
+  "mensaPreferencesOnly": "Only",
+  "mensaAvoid": "Avoid",
+  "mensaPrefVegetarian": "Vegetarian",
+  "mensaPrefVegan": "Vegan",
+  "mensaPrefHalal": "Halal",
+  "mensaPrefAlcohol": "Alcohol",
+  "mensaPrefFish": "Fish",
+  "mensaPrefPoultry": "Poultry",
+  "mensaPrefLamb": "Lamb",
+  "mensaPrefBeef": "Beef",
+  "mensaPrefPork": "Pork",
+  "mensaPrefVenison": "Venison",
+  "allergenGluten": "Gluten",
+  "allergenWheat": "Wheat",
+  "allergenRye": "Rye",
+  "allergenBarley": "Barley",
+  "allergenOats": "Oats",
+  "allergenSpelt": "Spelt",
+  "allergenKamut": "Kamut",
+  "allergenCrustaceans": "Crustaceans",
+  "allergenEggs": "Eggs",
+  "allergenFish": "Fish",
+  "allergenPeanuts": "Peanuts",
+  "allergenSoybeans": "Soybeans",
+  "allergenMilk": "Milk",
+  "allergenTreeNuts": "Tree nuts",
+  "allergenAlmond": "Almond",
+  "allergenHazelnut": "Hazelnut",
+  "allergenWalnut": "Walnut",
+  "allergenCashew": "Cashew",
+  "allergenPecan": "Pecan",
+  "allergenBrazilNut": "Brazil nut",
+  "allergenPistachio": "Pistachio",
+  "allergenMacadamia": "Macadamia / Queensland nut",
+  "allergenCelery": "Celery",
+  "allergenMustard": "Mustard",
+  "allergenSesame": "Sesame seeds",
+  "allergenSulfurDioxide": "Sulfur dioxide",
+  "allergenLupins": "Lupins",
+  "allergenMollusks": "Mollusks",
+  "mensaTranslateToggleOff": "Translate menus (on-device)",
+  "mensaTranslateToggleOn": "Menus auto-translated",
+  "mensaTranslateShowOriginalHint": "Turn off to see original German names",
+  "mensaTranslateDownloading": "Downloading language model...",
+  "mensaTranslateInProgress": "Translating menus...",
+  "mensaTranslateDialogTitle": "Download Translation Model?",
+  "mensaTranslateDialogBody": "The cafeteria menus are provided in German. To translate them into your selected language, the app can download an offline Google ML Kit language model once (approx. 30–60 MB).\n\nThe model files are downloaded from Google servers. Afterwards, all translations run completely locally on your device—no data is sent to Google.",
+  "mensaTranslateDialogConfirm": "Agree & Download",
+  "mensaTranslateDownloadFailed": "Download failed. Please check your internet connection."
 }

@@ -84,6 +84,7 @@ dependencies:
   permission_handler: ^13.0.2
   flutter_md: ^0.3.1
   synchronized: ^3.4.0
+  google_mlkit_translation: ^1.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

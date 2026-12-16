@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:campus_app/core/themes.dart';
 import 'package:campus_app/utils/widgets/popup_sheet.dart';
+import 'package:campus_app/l10n/l10n.dart';
 
 class AllergenesPopup extends StatefulWidget {
   /// Can be given to show saved preferences on build
@@ -45,8 +46,9 @@ class _AllergenesPopupState extends State<AllergenesPopup> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return PopupSheet(
-      title: 'Allergene',
+      title: l10n.mensaAllergens,
       openPositionFactor: 0.6,
       onClose: () {
         widget.onClose(_selectedAllergenes);
@@ -62,7 +64,7 @@ class _AllergenesPopupState extends State<AllergenesPopup> {
             Padding(
               padding: const EdgeInsets.only(top: 20, bottom: 10),
               child: Text(
-                'Vermeiden von',
+                l10n.mensaAvoid,
                 textAlign: TextAlign.left,
                 style: Provider.of<ThemesNotifier>(context).currentThemeData.textTheme.headlineSmall,
               ),
@@ -73,94 +75,142 @@ class _AllergenesPopupState extends State<AllergenesPopup> {
                 physics: const BouncingScrollPhysics(),
                 children: [
                   AllergenesListItem(
-                      name: 'Gluten', shortcut: 'a', onTap: selectItem, isActive: _selectedAllergenes.contains('a')),
+                      name: l10n.allergenGluten,
+                      shortcut: 'a',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a')),
                   AllergenesListItem(
-                      name: 'Weizen', shortcut: 'a1', onTap: selectItem, isActive: _selectedAllergenes.contains('a1')),
+                      name: l10n.allergenWheat,
+                      shortcut: 'a1',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a1')),
                   AllergenesListItem(
-                      name: 'Roggen', shortcut: 'a2', onTap: selectItem, isActive: _selectedAllergenes.contains('a2')),
+                      name: l10n.allergenRye,
+                      shortcut: 'a2',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a2')),
                   AllergenesListItem(
-                      name: 'Gerste', shortcut: 'a3', onTap: selectItem, isActive: _selectedAllergenes.contains('a3')),
+                      name: l10n.allergenBarley,
+                      shortcut: 'a3',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a3')),
                   AllergenesListItem(
-                      name: 'Hafer', shortcut: 'a4', onTap: selectItem, isActive: _selectedAllergenes.contains('a4')),
+                      name: l10n.allergenOats,
+                      shortcut: 'a4',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a4')),
                   AllergenesListItem(
-                      name: 'Dinkel', shortcut: 'a5', onTap: selectItem, isActive: _selectedAllergenes.contains('a5')),
+                      name: l10n.allergenSpelt,
+                      shortcut: 'a5',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a5')),
                   AllergenesListItem(
-                      name: 'Kamut', shortcut: 'a6', onTap: selectItem, isActive: _selectedAllergenes.contains('a6')),
+                      name: l10n.allergenKamut,
+                      shortcut: 'a6',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('a6')),
                   AllergenesListItem(
-                      name: 'Krebstiere',
+                      name: l10n.allergenCrustaceans,
                       shortcut: 'b',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('b')),
                   AllergenesListItem(
-                      name: 'Eier', shortcut: 'c', onTap: selectItem, isActive: _selectedAllergenes.contains('c')),
+                      name: l10n.allergenEggs,
+                      shortcut: 'c',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('c')),
                   AllergenesListItem(
-                      name: 'Fisch', shortcut: 'd', onTap: selectItem, isActive: _selectedAllergenes.contains('d')),
+                      name: l10n.allergenFish,
+                      shortcut: 'd',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('d')),
                   AllergenesListItem(
-                      name: 'Erdnüsse', shortcut: 'e', onTap: selectItem, isActive: _selectedAllergenes.contains('e')),
+                      name: l10n.allergenPeanuts,
+                      shortcut: 'e',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('e')),
                   AllergenesListItem(
-                      name: 'Sojabohnen',
+                      name: l10n.allergenSoybeans,
                       shortcut: 'f',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('f')),
                   AllergenesListItem(
-                      name: 'Milch', shortcut: 'g', onTap: selectItem, isActive: _selectedAllergenes.contains('g')),
+                      name: l10n.allergenMilk,
+                      shortcut: 'g',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('g')),
                   AllergenesListItem(
-                      name: 'Schalenfrüchte',
+                      name: l10n.allergenTreeNuts,
                       shortcut: 'h',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h')),
                   AllergenesListItem(
-                      name: 'Mandel', shortcut: 'h1', onTap: selectItem, isActive: _selectedAllergenes.contains('h1')),
+                      name: l10n.allergenAlmond,
+                      shortcut: 'h1',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('h1')),
                   AllergenesListItem(
-                      name: 'Haselnuss',
+                      name: l10n.allergenHazelnut,
                       shortcut: 'h2',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h2')),
                   AllergenesListItem(
-                      name: 'Walnuss', shortcut: 'h3', onTap: selectItem, isActive: _selectedAllergenes.contains('h3')),
+                      name: l10n.allergenWalnut,
+                      shortcut: 'h3',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('h3')),
                   AllergenesListItem(
-                      name: 'Cashewnuss',
+                      name: l10n.allergenCashew,
                       shortcut: 'h4',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h4')),
                   AllergenesListItem(
-                      name: 'Pecanuss',
+                      name: l10n.allergenPecan,
                       shortcut: 'h5',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h5')),
                   AllergenesListItem(
-                      name: 'Paranuss',
+                      name: l10n.allergenBrazilNut,
                       shortcut: 'h6',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h6')),
                   AllergenesListItem(
-                      name: 'Pistazie',
+                      name: l10n.allergenPistachio,
                       shortcut: 'h7',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h7')),
                   AllergenesListItem(
-                      name: 'Macadamia/Quennslandnuss',
+                      name: l10n.allergenMacadamia,
                       shortcut: 'h8',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('h8')),
                   AllergenesListItem(
-                      name: 'Sellerie', shortcut: 'i', onTap: selectItem, isActive: _selectedAllergenes.contains('i')),
+                      name: l10n.allergenCelery,
+                      shortcut: 'i',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('i')),
                   AllergenesListItem(
-                      name: 'Senf', shortcut: 'j', onTap: selectItem, isActive: _selectedAllergenes.contains('j')),
+                      name: l10n.allergenMustard,
+                      shortcut: 'j',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('j')),
                   AllergenesListItem(
-                      name: 'Sesamsamen',
+                      name: l10n.allergenSesame,
                       shortcut: 'k',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('k')),
                   AllergenesListItem(
-                      name: 'Schwefeldioxis',
+                      name: l10n.allergenSulfurDioxide,
                       shortcut: 'l',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('l')),
                   AllergenesListItem(
-                      name: 'Lupinen', shortcut: 'm', onTap: selectItem, isActive: _selectedAllergenes.contains('m')),
+                      name: l10n.allergenLupins,
+                      shortcut: 'm',
+                      onTap: selectItem,
+                      isActive: _selectedAllergenes.contains('m')),
                   AllergenesListItem(
-                      name: 'Weichtiere',
+                      name: l10n.allergenMollusks,
                       shortcut: 'n',
                       onTap: selectItem,
                       isActive: _selectedAllergenes.contains('n')),
